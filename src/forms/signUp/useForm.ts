@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { validation } from "../utils/validation";
+import { validation } from "./validation";
 
 type FormField = "email" | "password" | "passwordConfirm" | "nickName";
 
