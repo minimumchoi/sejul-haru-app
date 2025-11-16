@@ -28,7 +28,7 @@ const initialFocusState: FocusState = {
 	nickName: false,
 };
 
-export const useSignIn = () => {
+export const useSignInForm = () => {
 	const [value, setValue] = useState<FormValues>(initialValues);
 	const [error, setError] = useState<FormErrors>(initialErrors);
 	const [focusState, setFocusState] = useState<FocusState>(initialFocusState);

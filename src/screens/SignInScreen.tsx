@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { signUp } from "../api/auth";
 import CustomButton from "../components/common/CustomButton";
 import CustomInput from "../components/common/CustomInput";
-import { useSignIn } from "../hooks/useForm";
+import { useSignInForm } from "../hooks/useForm";
 
 const SignInScreen = () => {
 	const {
@@ -14,7 +14,7 @@ const SignInScreen = () => {
 		handleBlur,
 		handleSubmit,
 		setDuplicationError,
-	} = useSignIn();
+	} = useSignInForm();
 
 	const _signUp = async (email: string, password: string, nickName: string) => {
 		try {
@@ -27,7 +27,6 @@ const SignInScreen = () => {
 		} catch (err) {
 			if (err?.response?.status === 409) {
 				setDuplicationError();
-				console.log("이메일 중복");
 				return;
 			}
 			console.error(err);
@@ -107,7 +106,6 @@ const SignInScreen = () => {
 					label="회원가입"
 					onPress={() => {
 						if (handleSubmit()) {
-							console.log("미제출");
 							return;
 						}
 						_signUp(value.email, value.password, value.nickName);
