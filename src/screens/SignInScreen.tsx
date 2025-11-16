@@ -3,6 +3,7 @@ import { signUp } from "../api/auth";
 import CustomButton from "../components/common/CustomButton";
 import CustomInput from "../components/common/CustomInput";
 import { useSignInForm } from "../hooks/useForm";
+import axios from "axios";
 
 const SignInScreen = () => {
 	const {
@@ -23,11 +24,14 @@ const SignInScreen = () => {
 				password: password,
 				name: nickName,
 			});
-			console.log(response.data.accessToken);
+			console.log(response.accessToken);
 		} catch (err) {
-			if (err?.response?.status === 409) {
-				setDuplicationError();
-				return;
+			if (axios.isAxiosError(err)) {
+				if (err?.response?.status === 409) {
+					setDuplicationError();
+					console.log("이메일 중복");
+					return;
+				}
 			}
 			console.error(err);
 		}
@@ -37,7 +41,7 @@ const SignInScreen = () => {
 		<View style={styles.container}>
 			<View style={styles.boxContainer}>
 				<CustomInput
-					placeholder="email"
+					placeholder="haru@example.com"
 					label="이메일"
 					value={value.email}
 					error={error.email}
@@ -53,7 +57,7 @@ const SignInScreen = () => {
 					}}
 				/>
 				<CustomInput
-					placeholder="password"
+					placeholder="문자, 숫자, 특수문자 포함 8자 이상"
 					label="비밀번호"
 					secureTextEntry={true}
 					value={value.password}
@@ -70,7 +74,7 @@ const SignInScreen = () => {
 					}}
 				/>
 				<CustomInput
-					placeholder="confirm password"
+					placeholder="비밀번호 확인"
 					label="비밀번호 확인"
 					secureTextEntry={true}
 					value={value.passwordConfirm}
@@ -87,7 +91,7 @@ const SignInScreen = () => {
 					}}
 				/>
 				<CustomInput
-					placeholder="nickname"
+					placeholder="8자 이하"
 					label="닉네임"
 					value={value.nickName}
 					error={error.nickName}
