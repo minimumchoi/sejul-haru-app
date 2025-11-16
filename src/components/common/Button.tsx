@@ -1,18 +1,18 @@
 import type { PressableProps } from "react-native";
 import { Pressable, StyleSheet, Text } from "react-native";
 
-interface CustomButtonProps extends PressableProps {
+interface ButtonProps extends PressableProps {
 	label: string;
-	variant?: "filled" | "unfilled";
+	variant?: "filled" | "outlined";
 	size?: "large" | "small";
 }
 
-const CustomButton = ({
+const Button = ({
 	label,
 	variant = "filled",
 	size = "large",
 	...props
-}: CustomButtonProps) => {
+}: ButtonProps) => {
 	return (
 		<Pressable
 			style={({ pressed }) => [
@@ -44,13 +44,13 @@ const styles = StyleSheet.create({
 	filled: {
 		backgroundColor: "#00D09E",
 	},
-	unfilled: {
+	outlined: {
 		backgroundColor: "#ffffff",
 		borderWidth: 1,
 		borderColor: "#00D09E",
 	},
 	filledText: { color: "#ffffff" },
-	unfilledText: { color: "#00D09E" },
+	outlinedText: { color: "#00D09E" },
 	large: {
 		width: "100%",
 		height: 45,
@@ -63,4 +63,4 @@ const styles = StyleSheet.create({
 		opacity: 0.7,
 	},
 });
-export default CustomButton;
+export default Button;

@@ -14,8 +14,8 @@ import {
 } from "react-native";
 import { z } from "zod";
 import { signUp } from "../api/auth";
-import CustomButton from "../components/common/CustomButton";
-import CustomInput from "../components/common/CustomInput";
+import Input from "../components/common/Input";
+import Button from "../components/common/Button";
 
 export const signUpSchema = z
 	.object({
@@ -70,7 +70,7 @@ const SignUpScreen = () => {
 				password: password,
 				name: nickName,
 			});
-			console.log(response.accessToken);
+			return response.accessToken;
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				if (err?.response?.status === 409) {
@@ -101,7 +101,7 @@ const SignUpScreen = () => {
 							<Controller
 								control={control}
 								render={({ field: { onBlur, onChange, value } }) => (
-									<CustomInput
+									<Input
 										placeholder="haru@example.com"
 										label="이메일"
 										value={value}
@@ -118,7 +118,7 @@ const SignUpScreen = () => {
 							<Controller
 								control={control}
 								render={({ field: { onBlur, onChange, value } }) => (
-									<CustomInput
+									<Input
 										placeholder="문자, 숫자, 특수문자 포함 8자 이상haru@example.com"
 										label="비밀번호"
 										value={value}
@@ -133,7 +133,7 @@ const SignUpScreen = () => {
 							<Controller
 								control={control}
 								render={({ field: { onBlur, onChange, value } }) => (
-									<CustomInput
+									<Input
 										placeholder="비밀번호 확인"
 										label="비밀번호 확인"
 										value={value}
@@ -148,7 +148,7 @@ const SignUpScreen = () => {
 							<Controller
 								control={control}
 								render={({ field: { onBlur, onChange, value } }) => (
-									<CustomInput
+									<Input
 										placeholder="8자 이하"
 										label="닉네임"
 										value={value}
@@ -160,8 +160,9 @@ const SignUpScreen = () => {
 								name={"nickName"}
 							/>
 						</View>
-						<CustomButton
+						<Button
 							label="회원가입"
+							variant="outlined"
 							onPress={handleSubmit((data) => {
 								_signUp(data.email, data.password, data.nickName);
 							})}
