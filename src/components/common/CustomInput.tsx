@@ -1,20 +1,31 @@
+import { useState } from "react";
 import type { TextInputProps } from "react-native";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 
 interface CustomInputProps extends TextInputProps {
 	error?: string;
 	label: string;
-	isFocused?: boolean;
 }
 
 const CustomInput = ({
 	error,
 	label,
-	isFocused = false,
 	onFocus,
 	onBlur,
 	...props
 }: CustomInputProps) => {
+	const [isFocused, setIsFocused] = useState(false);
+
+	const handleFocus: TextInputProps["onFocus"] = (e) => {
+		setIsFocused(true);
+		onFocus?.(e);
+	};
+
+	const handleBlur: TextInputProps["onBlur"] = (e) => {
+		setIsFocused(false);
+		onBlur?.(e);
+	};
+
 	return (
 		<View style={styles.container}>
 			<Text style={styles.text}>{label}</Text>
@@ -24,8 +35,8 @@ const CustomInput = ({
 					Boolean(error) && !isFocused && styles.inputError,
 					isFocused && styles.inputFocused,
 				]}
-				onFocus={onFocus}
-				onBlur={onBlur}
+				onFocus={handleFocus}
+				onBlur={handleBlur}
 				{...props}
 			/>
 			{Boolean(error) && !isFocused && (
