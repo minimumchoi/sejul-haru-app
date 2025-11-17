@@ -15,17 +15,12 @@ import {
 import { signUp } from "../api/auth";
 import Button from "../components/common/Button";
 import type { SignUpFormData } from "../forms/SignUpForm";
-import SignUpForm, { signUpSchema } from "../forms/SignUpForm";
+import SignUpForm from "../forms/SignUpForm";
 
 const SignUpScreen = () => {
 	const methods = useForm<SignUpFormData>({
-		resolver: zodResolver(signUpSchema),
-		defaultValues: {
-			email: "",
-			password: "",
-			passwordConfirm: "",
-			nickName: "",
-		},
+		resolver: zodResolver(SignUpForm.schema),
+		defaultValues: SignUpForm.defaultValues,
 		mode: "onSubmit",
 	});
 
