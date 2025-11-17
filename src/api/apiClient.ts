@@ -27,6 +27,13 @@ class ApiClient {
 				return Promise.reject(error);
 			},
 		);
+
+		this.axiosInstance.interceptors.response.use(
+			(response) => {
+				return response.data;
+			},
+			(error) => Promise.reject(error),
+		);
 	}
 
 	public getInstance(): AxiosInstance {
