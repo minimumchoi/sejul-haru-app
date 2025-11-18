@@ -16,6 +16,7 @@ import { signUp } from "../api/auth";
 import Button from "../components/common/Button";
 import type { SignUpFormData } from "../forms/SignUpForm";
 import SignUpForm from "../forms/SignUpForm";
+import { setToken } from "../libs/token";
 
 const SignUpScreen = () => {
 	const methods = useForm<SignUpFormData>({
@@ -33,7 +34,11 @@ const SignUpScreen = () => {
 				password: password,
 				name: nickName,
 			});
-			return response.accessToken;
+			const saved = setToken(response.accessToken);
+			if (!saved) {
+				// 로그인으로 이동, AsyncStorage 저장 재시도
+				return;
+			}
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				if (err?.response?.status === 409) {
