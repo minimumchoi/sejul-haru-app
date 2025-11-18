@@ -17,6 +17,7 @@ import Button from "../components/common/Button";
 import type { SignUpFormData } from "../forms/SignUpForm";
 import SignUpForm from "../forms/SignUpForm";
 import { setToken } from "../libs/token";
+import { useAuthStore } from "../stores/authStore";
 
 const SignUpScreen = () => {
 	const methods = useForm<SignUpFormData>({
@@ -26,6 +27,7 @@ const SignUpScreen = () => {
 	});
 
 	const { handleSubmit, setError } = methods;
+	const setAuthToken = useAuthStore((state) => state.setToken);
 
 	const _signUp = async (email: string, password: string, nickName: string) => {
 		try {
@@ -34,11 +36,12 @@ const SignUpScreen = () => {
 				password: password,
 				name: nickName,
 			});
-			const saved = setToken(response.accessToken);
+			const saved = await setToken(response.accessToken);
 			if (!saved) {
 				// 로그인으로 이동, AsyncStorage 저장 재시도
 				return;
 			}
+			setAuthToken(response.accessToken);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				if (err?.response?.status === 409) {
