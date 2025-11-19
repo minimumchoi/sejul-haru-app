@@ -72,7 +72,6 @@ const SignUpScreen = () => {
 								variant="outlined"
 								onPress={handleSubmit((data) => {
 									_signUp(data.email, data.password, data.nickName);
-									console.log("회원가입 완료");
 								})}
 							/>
 							<View style={styles.bottomMessage}>
