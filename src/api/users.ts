@@ -8,7 +8,7 @@ type GetUserResponse = {
 	updatedAt: string;
 };
 
-export const getUserData = async (): Promise<GetUserResponse | null> => {
+export const getMyUserData = async (): Promise<GetUserResponse | null> => {
 	try {
 		const response = await apiClient.get("/users/me");
 		return response.data;
