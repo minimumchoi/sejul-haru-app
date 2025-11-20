@@ -1,4 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import axios from "axios";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -10,14 +12,20 @@ import {
 	TouchableWithoutFeedback,
 	View,
 } from "react-native";
-
 import { signIn } from "../api/auth";
 import Button from "../components/common/Button";
 import type { SignInFormData } from "../forms/SignInForm";
 import SignInForm from "../forms/SignInForm";
 import { setToken } from "../libs/token";
+import type { RootStackParamList } from "../navigation/RootStack";
+import apiClient from "../api/apiClient";
+import { getMyUserData } from "../api/users";
+import { useUserStore } from "../stores/userStore";
 
 const SignInScreen = () => {
+	const navigation =
+		useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
 	const methods = useForm<SignInFormData>({
 		resolver: zodResolver(SignInForm.schema),
 		defaultValues: SignInForm.defaultValues,
@@ -26,14 +34,26 @@ const SignInScreen = () => {
 
 	const { handleSubmit, setError } = methods;
 
+	const setUser = useUserStore((state) => state.setUser);
+
 	const _signIn = async (email: string, password: string) => {
 		try {
 			const response = await signIn({ email: email, password: password });
 			const saved = await setToken(response.accessToken);
 			if (!saved) {
-				//네크워크 오류 입니다 다시 시도해 주세요
+				//toast : 네트워크 오류 입니다 다시 시도해 주세요.
 				return;
 			}
+			apiClient.setToken(response.accessToken);
+			const userData = await getMyUserData();
+
+			if (!userData) {
+				// toast : 사용자 정보를 가져올수 없습니다 다시 시도해주세요.
+				return;
+			}
+			setUser(userData);
+
+			navigation.navigate("Home");
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				if (err?.response?.status === 401) {
@@ -44,7 +64,7 @@ const SignInScreen = () => {
 					return;
 				}
 			}
-			console.error(err);
+			//toast : 네트워크 오류 입니다 다시 시도해 주세요.
 		}
 	};
 
@@ -79,16 +99,8 @@ const SignInScreen = () => {
 const styles = StyleSheet.create({
 	container: {
 		paddingHorizontal: 40,
-		paddingTop: 300,
+		paddingTop: 200,
 		flex: 1,
-	},
-	font: {
-		fontSize: 14,
-	},
-	fontLogin: {
-		color: "#00D09E",
-		textDecorationLine: "underline",
-		fontWeight: "bold",
 	},
 });
 
