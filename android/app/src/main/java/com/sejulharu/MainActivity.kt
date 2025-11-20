@@ -15,8 +15,12 @@ class MainActivity : ReactActivity() {
    */
   override fun getMainComponentName(): String = "SejulHaru"
 
-    getSupportFragmentManager().setFragmentFactory(new RNScreensFragmentFactory());
-    super.onCreate(savedInstanceState);
+     override fun onCreate(savedInstanceState: Bundle?) {
+    
+    
+    supportFragmentManager.fragmentFactory = RNScreensFragmentFactory()
+    super.onCreate(savedInstanceState)
+  }
 
   /**
    * Returns the instance of the [ReactActivityDelegate]. We use [DefaultReactActivityDelegate]
