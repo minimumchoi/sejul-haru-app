@@ -1,6 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigation } from "@react-navigation/native";
-import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import axios from "axios";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -9,22 +7,21 @@ import {
 	Platform,
 	ScrollView,
 	StyleSheet,
-	TouchableWithoutFeedback,
+	Pressable,
 	View,
 } from "react-native";
+import apiClient from "../api/apiClient";
 import { signIn } from "../api/auth";
+import { getMyUserData } from "../api/users";
 import Button from "../components/common/Button";
 import type { SignInFormData } from "../forms/SignInForm";
 import SignInForm from "../forms/SignInForm";
+import { useAppNavigation } from "../hooks/useAppNavigation";
 import { setToken } from "../libs/token";
-import type { RootStackParamList } from "../navigation/RootStack";
-import apiClient from "../api/apiClient";
-import { getMyUserData } from "../api/users";
 import { useUserStore } from "../stores/userStore";
 
 const SignInScreen = () => {
-	const navigation =
-		useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+	const navigation = useAppNavigation();
 
 	const methods = useForm<SignInFormData>({
 		resolver: zodResolver(SignInForm.schema),
@@ -41,7 +38,7 @@ const SignInScreen = () => {
 			const response = await signIn({ email: email, password: password });
 			const saved = await setToken(response.accessToken);
 			if (!saved) {
-				//toast : 네트워크 오류 입니다 다시 시도해 주세요.
+				//toast : 토큰 저장 오류 입니다 다시 시도해 주세요.
 				return;
 			}
 			apiClient.setToken(response.accessToken);
@@ -61,7 +58,6 @@ const SignInScreen = () => {
 						type: "manual",
 						message: "이메일 또는 비밀번호가 올바르지 않습니다.",
 					});
-					return;
 				}
 			}
 			//toast : 네트워크 오류 입니다 다시 시도해 주세요.
@@ -75,7 +71,7 @@ const SignInScreen = () => {
 				style={{ flex: 1 }}
 				keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
 			>
-				<TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+				<Pressable onPress={Keyboard.dismiss}>
 					<ScrollView
 						contentContainerStyle={{ flexGrow: 1 }}
 						keyboardShouldPersistTaps="handled"
@@ -90,7 +86,7 @@ const SignInScreen = () => {
 							/>
 						</View>
 					</ScrollView>
-				</TouchableWithoutFeedback>
+				</Pressable>
 			</KeyboardAvoidingView>
 		</FormProvider>
 	);

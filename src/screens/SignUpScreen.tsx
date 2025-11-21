@@ -11,17 +11,16 @@ import {
 	ScrollView,
 	StyleSheet,
 	Text,
-	TouchableWithoutFeedback,
 	View,
 } from "react-native";
+import apiClient from "../api/apiClient";
 import { signUp } from "../api/auth";
+import { getMyUserData } from "../api/users";
 import Button from "../components/common/Button";
 import type { SignUpFormData } from "../forms/SignUpForm";
 import SignUpForm from "../forms/SignUpForm";
 import { setToken } from "../libs/token";
 import type { RootStackParamList } from "../navigation/RootStack";
-import apiClient from "../api/apiClient";
-import { getMyUserData } from "../api/users";
 import { useUserStore } from "../stores/userStore";
 
 const SignUpScreen = () => {
@@ -67,7 +66,6 @@ const SignUpScreen = () => {
 						type: "manual",
 						message: "이미 사용 중인 이메일입니다.",
 					});
-					return;
 				}
 			}
 			console.error(err);
@@ -81,7 +79,7 @@ const SignUpScreen = () => {
 				style={{ flex: 1 }}
 				keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
 			>
-				<TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+				<Pressable onPress={Keyboard.dismiss}>
 					<ScrollView
 						contentContainerStyle={{ flexGrow: 1 }}
 						keyboardShouldPersistTaps="handled"
@@ -110,7 +108,7 @@ const SignUpScreen = () => {
 							</View>
 						</View>
 					</ScrollView>
-				</TouchableWithoutFeedback>
+				</Pressable>
 			</KeyboardAvoidingView>
 		</FormProvider>
 	);
