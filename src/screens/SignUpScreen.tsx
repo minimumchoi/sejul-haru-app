@@ -1,6 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigation } from "@react-navigation/native";
-import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import axios from "axios";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -19,13 +17,12 @@ import { getMyUserData } from "../api/users";
 import Button from "../components/common/Button";
 import type { SignUpFormData } from "../forms/SignUpForm";
 import SignUpForm from "../forms/SignUpForm";
+import { useAppNavigation } from "../hooks/useAppNavigation";
 import { setToken } from "../libs/token";
-import type { RootStackParamList } from "../navigation/RootStack";
 import { useUserStore } from "../stores/userStore";
 
 const SignUpScreen = () => {
-	const navigation =
-		useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+	const navigation = useAppNavigation();
 
 	const methods = useForm<SignUpFormData>({
 		resolver: zodResolver(SignUpForm.schema),
