@@ -1,6 +1,5 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
 import apiClient from "../api/apiClient";
 import { getMyUserData } from "../api/users";
 import { getToken } from "../libs/token";
@@ -18,7 +17,7 @@ export type RootStackParamList = {
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const RootStack = () => {
-	const [isSignIn, setIsSignIn] = useState<boolean | null>(false);
+	const [isSignIn, setIsSignIn] = useState<boolean | null>(null);
 	const setUser = useUserStore((state) => state.setUser);
 
 	useEffect(() => {
@@ -29,6 +28,7 @@ const RootStack = () => {
 					setIsSignIn(false);
 					return;
 				}
+
 				apiClient.setToken(token);
 
 				const userData = await getMyUserData();
@@ -46,13 +46,8 @@ const RootStack = () => {
 		checkToken();
 	}, [setUser]);
 
-	// 스플래시 화면을 대체하기 위해 임시로 만든 ActivityIndicator 입니다
 	if (isSignIn === null) {
-		return (
-			<View style={styles.loadingContainer}>
-				<ActivityIndicator size="large" color="#00D09E" />
-			</View>
-		);
+		return;
 	}
 
 	return (
@@ -60,24 +55,11 @@ const RootStack = () => {
 			screenOptions={{ headerShown: false }}
 			initialRouteName={isSignIn ? "Home" : "SignUp"}
 		>
-			{isSignIn ? (
-				<Stack.Screen name="Home" component={HomeScreen} />
-			) : (
-				<>
-					<Stack.Screen name="SignIn" component={SignInScreen} />
-					<Stack.Screen name="SignUp" component={SignUpScreen} />
-				</>
-			)}
+			<Stack.Screen name="Home" component={HomeScreen} />
+			<Stack.Screen name="SignIn" component={SignInScreen} />
+			<Stack.Screen name="SignUp" component={SignUpScreen} />
 		</Stack.Navigator>
 	);
 };
-
-const styles = StyleSheet.create({
-	loadingContainer: {
-		flex: 1,
-		justifyContent: "center",
-		alignItems: "center",
-	},
-});
 
 export default RootStack;
