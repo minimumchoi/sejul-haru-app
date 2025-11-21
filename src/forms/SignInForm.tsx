@@ -46,7 +46,7 @@ const SignInForm = () => {
 				)}
 				name="password"
 			/>
-			<View>{rootError && <Text style={styles.error}>{rootError}</Text>}</View>
+			{rootError && <Text style={styles.error}>{rootError}</Text>}
 		</View>
 	);
 };
