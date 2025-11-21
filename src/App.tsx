@@ -8,6 +8,7 @@
 import { NavigationContainer } from "@react-navigation/native";
 import { StatusBar, useColorScheme } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import Toast from "react-native-toast-message";
 import RootStack from "./navigation/RootStack";
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
 			<NavigationContainer>
 				<RootStack />
 			</NavigationContainer>
+			<Toast />
 		</SafeAreaProvider>
 	);
 }
