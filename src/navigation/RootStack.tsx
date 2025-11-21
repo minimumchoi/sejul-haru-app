@@ -52,12 +52,26 @@ const RootStack = () => {
 
 	return (
 		<Stack.Navigator
-			screenOptions={{ headerShown: false }}
 			initialRouteName={isSignIn ? "Home" : "SignUp"}
+			screenOptions={{
+				contentStyle: { backgroundColor: "#ffffff" },
+				headerStyle: {},
+				headerShadowVisible: false,
+				title: "",
+				headerBackButtonDisplayMode: "minimal",
+			}}
 		>
-			<Stack.Screen name="Home" component={HomeScreen} />
+			<Stack.Screen
+				name="Home"
+				component={HomeScreen}
+				options={{ headerBackVisible: false }}
+			/>
 			<Stack.Screen name="SignIn" component={SignInScreen} />
-			<Stack.Screen name="SignUp" component={SignUpScreen} />
+			<Stack.Screen
+				name="SignUp"
+				component={SignUpScreen}
+				options={{ headerShown: false }}
+			/>
 		</Stack.Navigator>
 	);
 };
