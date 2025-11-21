@@ -5,9 +5,9 @@ import {
 	Keyboard,
 	KeyboardAvoidingView,
 	Platform,
+	Pressable,
 	ScrollView,
 	StyleSheet,
-	Pressable,
 	View,
 } from "react-native";
 import apiClient from "../api/apiClient";
@@ -17,6 +17,7 @@ import Button from "../components/common/Button";
 import type { SignInFormData } from "../forms/SignInForm";
 import SignInForm from "../forms/SignInForm";
 import { useAppNavigation } from "../hooks/useAppNavigation";
+import { showErrorToast } from "../libs/toast";
 import { setToken } from "../libs/token";
 import { useUserStore } from "../stores/userStore";
 
@@ -37,15 +38,16 @@ const SignInScreen = () => {
 		try {
 			const response = await signIn({ email: email, password: password });
 			const saved = await setToken(response.accessToken);
+
 			if (!saved) {
-				//toast : 토큰 저장 오류 입니다 다시 시도해 주세요.
+				showErrorToast("토큰을 저장하지 못했습니다. 다시 시도해주세요.");
 				return;
 			}
 			apiClient.setToken(response.accessToken);
 			const userData = await getMyUserData();
 
 			if (!userData) {
-				// toast : 사용자 정보를 가져올수 없습니다 다시 시도해주세요.
+				showErrorToast("사용자 정보를 가져올수 없습니다. 다시 시도해주세요.");
 				return;
 			}
 			setUser(userData);
@@ -60,7 +62,7 @@ const SignInScreen = () => {
 					});
 				}
 			}
-			//toast : 네트워크 오류 입니다 다시 시도해 주세요.
+			showErrorToast("네트워크 오류 입니다 다시 시도해 주세요.");
 		}
 	};
 

@@ -20,6 +20,7 @@ import SignUpForm from "../forms/SignUpForm";
 import { useAppNavigation } from "../hooks/useAppNavigation";
 import { setToken } from "../libs/token";
 import { useUserStore } from "../stores/userStore";
+import { showErrorToast } from "../libs/toast";
 
 const SignUpScreen = () => {
 	const navigation = useAppNavigation();
@@ -50,7 +51,7 @@ const SignUpScreen = () => {
 			const userData = await getMyUserData();
 
 			if (!userData) {
-				// toast : 사용자 정보를 가져올수 없습니다 다시 시도해주세요.
+				showErrorToast("사용자 정보를 가져올수 없습니다. 다시 시도해주세요.");
 				return;
 			}
 			setUser(userData);
@@ -65,7 +66,7 @@ const SignUpScreen = () => {
 					});
 				}
 			}
-			console.error(err);
+			showErrorToast("네트워크 오류 입니다 다시 시도해 주세요.");
 		}
 	};
 
