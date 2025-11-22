@@ -9,16 +9,22 @@ import {
 	ScrollView,
 	StyleSheet,
 	Text,
-	TouchableWithoutFeedback,
 	View,
 } from "react-native";
+import apiClient from "../api/apiClient";
 import { signUp } from "../api/auth";
+import { getMyUserData } from "../api/users";
 import Button from "../components/common/Button";
 import type { SignUpFormData } from "../forms/SignUpForm";
 import SignUpForm from "../forms/SignUpForm";
+import { useAppNavigation } from "../hooks/useAppNavigation";
 import { setToken } from "../libs/token";
+import { useUserStore } from "../stores/userStore";
+import { showErrorToast } from "../libs/toast";
 
 const SignUpScreen = () => {
+	const navigation = useAppNavigation();
+
 	const methods = useForm<SignUpFormData>({
 		resolver: zodResolver(SignUpForm.schema),
 		defaultValues: SignUpForm.defaultValues,
@@ -26,6 +32,8 @@ const SignUpScreen = () => {
 	});
 
 	const { handleSubmit, setError } = methods;
+
+	const setUser = useUserStore((state) => state.setUser);
 
 	const _signUp = async (email: string, password: string, nickName: string) => {
 		try {
@@ -36,9 +44,19 @@ const SignUpScreen = () => {
 			});
 			const saved = await setToken(response.accessToken);
 			if (!saved) {
-				// 로그인으로 이동, AsyncStorage 저장 재시도
+				navigation.navigate("SignIn");
 				return;
 			}
+			apiClient.setToken(response.accessToken);
+			const userData = await getMyUserData();
+
+			if (!userData) {
+				showErrorToast("사용자 정보를 가져올수 없습니다. 다시 시도해주세요.");
+				return;
+			}
+			setUser(userData);
+
+			navigation.navigate("Home");
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				if (err?.response?.status === 409) {
@@ -46,10 +64,9 @@ const SignUpScreen = () => {
 						type: "manual",
 						message: "이미 사용 중인 이메일입니다.",
 					});
-					return;
 				}
 			}
-			console.error(err);
+			showErrorToast("네트워크 오류 입니다 다시 시도해 주세요.");
 		}
 	};
 
@@ -60,7 +77,7 @@ const SignUpScreen = () => {
 				style={{ flex: 1 }}
 				keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
 			>
-				<TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+				<Pressable onPress={Keyboard.dismiss}>
 					<ScrollView
 						contentContainerStyle={{ flexGrow: 1 }}
 						keyboardShouldPersistTaps="handled"
@@ -69,7 +86,6 @@ const SignUpScreen = () => {
 							<SignUpForm />
 							<Button
 								label="회원가입"
-								variant="outlined"
 								onPress={handleSubmit((data) => {
 									_signUp(data.email, data.password, data.nickName);
 								})}
@@ -82,7 +98,7 @@ const SignUpScreen = () => {
 								</View>
 								<Pressable
 									onPress={() => {
-										// 로그인 스크린으로 이동
+										navigation.navigate("SignIn");
 									}}
 								>
 									<Text style={[styles.font, styles.fontLogin]}>로그인</Text>
@@ -90,7 +106,7 @@ const SignUpScreen = () => {
 							</View>
 						</View>
 					</ScrollView>
-				</TouchableWithoutFeedback>
+				</Pressable>
 			</KeyboardAvoidingView>
 		</FormProvider>
 	);

@@ -17,3 +17,20 @@ export const signUp = async (
 
 	return response.data;
 };
+
+type SignInRequest = {
+	email: string;
+	password: string;
+};
+
+type SignInResponse = {
+	accessToken: string;
+};
+
+export const signIn = async (
+	params: SignInRequest,
+): Promise<SignInResponse> => {
+	const response = await apiClient.post("/auth/sign-in", params);
+
+	return response.data;
+};

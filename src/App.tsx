@@ -5,9 +5,11 @@
  * @format
  */
 
+import { NavigationContainer } from "@react-navigation/native";
 import { StatusBar, useColorScheme } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import SignUpScreen from "./screens/SignUpScreen";
+import Toast from "react-native-toast-message";
+import RootStack from "./navigation/RootStack";
 
 function App() {
 	const isDarkMode = useColorScheme() === "dark";
@@ -15,7 +17,10 @@ function App() {
 	return (
 		<SafeAreaProvider>
 			<StatusBar barStyle={isDarkMode ? "light-content" : "dark-content"} />
-			<SignUpScreen />
+			<NavigationContainer>
+				<RootStack />
+			</NavigationContainer>
+			<Toast />
 		</SafeAreaProvider>
 	);
 }
