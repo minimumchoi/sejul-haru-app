@@ -7,6 +7,7 @@ import HomeScreen from "../screens/HomeScreen";
 import SignInScreen from "../screens/SignInScreen";
 import SignUpScreen from "../screens/SignUpScreen";
 import { useUserStore } from "../stores/userStore";
+import { useQuery } from "@tanstack/react-query";
 
 export type RootStackParamList = {
 	Home: undefined;
@@ -17,42 +18,46 @@ export type RootStackParamList = {
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const RootStack = () => {
-	const [isSignIn, setIsSignIn] = useState<boolean | null>(null);
 	const setUser = useUserStore((state) => state.setUser);
 
-	useEffect(() => {
-		const checkToken = async () => {
+	const {
+		data: user,
+		isLoading,
+		isSuccess,
+	} = useQuery({
+		queryKey: ["user"],
+		queryFn: async () => {
+			const token = await getToken();
+			if (!token) return null;
+			apiClient.setToken(token);
 			try {
-				const token = await getToken();
-				if (!token) {
-					setIsSignIn(false);
-					return;
-				}
-
-				apiClient.setToken(token);
-
 				const userData = await getMyUserData();
-
 				if (!userData) {
-					setIsSignIn(false);
-					return;
+					return null;
 				}
 				setUser(userData);
-				setIsSignIn(true);
+				return userData;
 			} catch {
-				setIsSignIn(false);
+				return null;
 			}
-		};
-		checkToken();
-	}, [setUser]);
+		},
+		retry: false,
+		staleTime: Infinity,
+	});
 
-	if (isSignIn === null) {
+	useEffect(() => {
+		if (user) {
+			setUser(user);
+		}
+	}, [setUser, user]);
+
+	if (isLoading) {
 		return;
 	}
 
 	return (
 		<Stack.Navigator
-			initialRouteName={isSignIn ? "Home" : "SignUp"}
+			initialRouteName={isSuccess && user ? "Home" : "SignUp"}
 			screenOptions={{
 				contentStyle: { backgroundColor: "#ffffff" },
 				headerStyle: {},
