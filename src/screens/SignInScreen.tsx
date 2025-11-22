@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -34,37 +35,59 @@ const SignInScreen = () => {
 
 	const setUser = useUserStore((state) => state.setUser);
 
-	const _signIn = async (email: string, password: string) => {
-		try {
-			const response = await signIn({ email: email, password: password });
-			const saved = await setToken(response.accessToken);
+	const { mutate: _signIn, isPending } = useMutation({
+		mutationFn: async ({
+			email,
+			password,
+		}: {
+			email: string;
+			password: string;
+		}) => {
+			const { accessToken } = await signIn({ email, password });
 
+			const saved = await setToken(accessToken);
 			if (!saved) {
-				showErrorToast("토큰을 저장하지 못했습니다. 다시 시도해주세요.");
-				return;
+				throw new Error("TOKEN_SAVE_FAILED");
 			}
-			apiClient.setToken(response.accessToken);
+
+			apiClient.setToken(accessToken);
+
 			const userData = await getMyUserData();
-
 			if (!userData) {
-				showErrorToast("사용자 정보를 가져올수 없습니다. 다시 시도해주세요.");
-				return;
+				throw new Error("USER_DATA_FAILED");
 			}
-			setUser(userData);
 
+			return userData;
+		},
+		onSuccess: (userData) => {
+			setUser(userData);
 			navigation.navigate("Home");
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				if (err?.response?.status === 401) {
-					setError("root", {
-						type: "manual",
-						message: "이메일 또는 비밀번호가 올바르지 않습니다.",
-					});
+		},
+		onError: (err) => {
+			if (err instanceof Error) {
+				if (err.message === "TOKEN_SAVE_FAILED") {
+					showErrorToast("토큰을 저장하지 못했습니다. 다시 시도해주세요.");
+					return;
+				}
+				if (err.message === "USER_DATA_FAILED") {
+					showErrorToast(
+						"사용자 정보를 가져올 수 없습니다. 다시 시도해주세요.",
+					);
+					return;
 				}
 			}
-			showErrorToast("네트워크 오류 입니다 다시 시도해 주세요.");
-		}
-	};
+
+			if (axios.isAxiosError(err) && err.response?.status === 401) {
+				setError("root", {
+					type: "manual",
+					message: "이메일 또는 비밀번호가 올바르지 않습니다.",
+				});
+				return;
+			}
+
+			showErrorToast("네트워크 오류입니다. 다시 시도해주세요.");
+		},
+	});
 
 	return (
 		<FormProvider {...methods}>
@@ -83,8 +106,9 @@ const SignInScreen = () => {
 							<Button
 								label="로그인"
 								onPress={handleSubmit((data) => {
-									_signIn(data.email, data.password);
+									_signIn(data);
 								})}
+								disabled={isPending}
 							/>
 						</View>
 					</ScrollView>
