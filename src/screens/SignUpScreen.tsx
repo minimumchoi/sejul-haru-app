@@ -11,15 +11,12 @@ import {
 	Text,
 	View,
 } from "react-native";
-import apiClient from "../api/apiClient";
-import { getMyUserData } from "../api/users";
 import Button from "../components/common/Button";
 import type { SignUpFormData } from "../forms/SignUpForm";
 import SignUpForm from "../forms/SignUpForm";
 import { useAppNavigation } from "../hooks/useAppNavigation";
 import { showToast } from "../libs/toast";
 import { setToken } from "../libs/token";
-import { useUserStore } from "../stores/userStore";
 import useSignUp from "../queries/useSignUp";
 
 const SignUpScreen = () => {
@@ -33,8 +30,6 @@ const SignUpScreen = () => {
 
 	const { handleSubmit, setError } = methods;
 
-	const setUser = useUserStore((state) => state.setUser);
-
 	const { mutate: _signUp, isPending } = useSignUp({
 		onSuccess: async ({ accessToken }) => {
 			const saved = await setToken(accessToken);
@@ -44,26 +39,7 @@ const SignUpScreen = () => {
 				return;
 			}
 
-			apiClient.setToken(accessToken);
-
-			const userData = await getMyUserData();
-
-			if (!userData) {
-				showToast(
-					"사용자 정보를 가져올 수 없습니다. 다시 시도해주세요.",
-					"error",
-				);
-				return;
-			}
-
-			setUser(userData);
-
-			showToast("회원가입이 완료되었습니다.", "success");
-
-			navigation.reset({
-				index: 0,
-				routes: [{ name: "Home" }],
-			}); // NOTE: 뒤로가기로 돌아오는 경우를 막기 위해 reset 사용
+			navigation.push("AuthCheck");
 		},
 		onError: (error) => {
 			if (axios.isAxiosError(error) && error.response?.status === 409) {

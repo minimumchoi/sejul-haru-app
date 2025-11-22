@@ -1,6 +1,6 @@
 import apiClient from "./apiClient";
 
-type GetUserResponse = {
+export type GetUserResponse = {
 	id: string;
 	email: string;
 	name: string;
@@ -8,11 +8,8 @@ type GetUserResponse = {
 	updatedAt: string;
 };
 
-export const getMyUserData = async (): Promise<GetUserResponse | null> => {
-	try {
-		const response = await apiClient.get("/users/me");
-		return response.data;
-	} catch {
-		return null;
-	}
+export const getMyUserData = async (): Promise<GetUserResponse> => {
+	const response = await apiClient.get("/users/me");
+
+	return response.data;
 };

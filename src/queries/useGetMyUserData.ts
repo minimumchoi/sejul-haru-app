@@ -1,14 +1,16 @@
-import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
+// NOTE: get이지만 비즈니스 로직 상 mutation으로 구현
+import { useMutation } from "@tanstack/react-query";
+import type { MutateHookOptions } from "../types/queries";
 import { getMyUserData } from "../api/users";
+import type { GetUserResponse } from "../api/users";
 
-const useGetMyUserData = (options?: UseQueryOptions) => {
-	return useQuery({
+const useGetMyUserData = (
+	options?: MutateHookOptions<GetUserResponse, Error, void>,
+) => {
+	return useMutation({
 		...options,
-		queryKey: useGetMyUserData.queryKey,
-		queryFn: getMyUserData,
+		mutationFn: getMyUserData,
 	});
 };
-
-useGetMyUserData.queryKey = ["myUserData"];
 
 export default useGetMyUserData;
