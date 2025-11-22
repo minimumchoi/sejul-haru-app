@@ -19,7 +19,7 @@ import Button from "../components/common/Button";
 import type { SignUpFormData } from "../forms/SignUpForm";
 import SignUpForm from "../forms/SignUpForm";
 import { useAppNavigation } from "../hooks/useAppNavigation";
-import { showErrorToast } from "../libs/toast";
+import { showToast } from "../libs/toast";
 import { setToken } from "../libs/token";
 import { useUserStore } from "../stores/userStore";
 
@@ -71,8 +71,9 @@ const SignUpScreen = () => {
 					return;
 				}
 				if (err.message === "USER_DATA_FAILED") {
-					showErrorToast(
+					showToast(
 						"사용자 정보를 가져올 수 없습니다. 다시 시도해주세요.",
+						"error",
 					);
 					return;
 				}
@@ -86,7 +87,7 @@ const SignUpScreen = () => {
 					return;
 				}
 			}
-			showErrorToast("네트워크 오류 입니다 다시 시도해 주세요.");
+			showToast("네트워크 오류 입니다 다시 시도해 주세요.", "error");
 		},
 	});
 

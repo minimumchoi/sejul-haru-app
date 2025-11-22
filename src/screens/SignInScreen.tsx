@@ -18,7 +18,7 @@ import Button from "../components/common/Button";
 import type { SignInFormData } from "../forms/SignInForm";
 import SignInForm from "../forms/SignInForm";
 import { useAppNavigation } from "../hooks/useAppNavigation";
-import { showErrorToast } from "../libs/toast";
+import { showToast } from "../libs/toast";
 import { setToken } from "../libs/token";
 import { useUserStore } from "../stores/userStore";
 
@@ -66,12 +66,13 @@ const SignInScreen = () => {
 		onError: (err) => {
 			if (err instanceof Error) {
 				if (err.message === "TOKEN_SAVE_FAILED") {
-					showErrorToast("토큰을 저장하지 못했습니다. 다시 시도해주세요.");
+					showToast("토큰을 저장하지 못했습니다. 다시 시도해주세요.", "error");
 					return;
 				}
 				if (err.message === "USER_DATA_FAILED") {
-					showErrorToast(
+					showToast(
 						"사용자 정보를 가져올 수 없습니다. 다시 시도해주세요.",
+						"error",
 					);
 					return;
 				}
@@ -85,7 +86,7 @@ const SignInScreen = () => {
 				return;
 			}
 
-			showErrorToast("네트워크 오류입니다. 다시 시도해주세요.");
+			showToast("네트워크 오류입니다. 다시 시도해주세요.", "error");
 		},
 	});
 
@@ -105,9 +106,12 @@ const SignInScreen = () => {
 							<SignInForm />
 							<Button
 								label="로그인"
-								onPress={handleSubmit((data) => {
-									_signIn(data);
-								})}
+								onPress={handleSubmit(
+									(data) => {
+										_signIn(data);
+									},
+									(errors) => console.log("validation errors:", errors),
+								)}
 								disabled={isPending}
 							/>
 						</View>
