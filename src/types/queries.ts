@@ -8,7 +8,7 @@ export type QueryHookOptions<TData, TError, TVariables> = Omit<
 	"queryKey" | "queryFn"
 >;
 
-export type MutateHookOptions<TData, TError, TVariables> = UseMutationOptions<
+export type MutationHookOptions<TData, TError, TVariables> = UseMutationOptions<
 	TData,
 	TError,
 	TVariables
