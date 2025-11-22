@@ -2,6 +2,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import { StyleSheet, View } from "react-native";
 import { z } from "zod";
 import Input from "../components/common/Input";
+import type { SignUpRequest } from "../api/auth";
 
 const SignUpForm = () => {
 	const { control } = useFormContext<SignUpFormData>();
@@ -118,6 +119,14 @@ SignUpForm.defaultValues = {
 	password: "",
 	passwordConfirm: "",
 	nickName: "",
+};
+
+SignUpForm.formToRequest = (data: SignUpFormData): SignUpRequest => {
+	return {
+		email: data.email,
+		password: data.password,
+		name: data.nickName,
+	};
 };
 
 const styles = StyleSheet.create({

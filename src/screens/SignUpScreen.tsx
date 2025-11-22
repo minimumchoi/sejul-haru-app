@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -13,7 +12,6 @@ import {
 	View,
 } from "react-native";
 import apiClient from "../api/apiClient";
-import { signUp } from "../api/auth";
 import { getMyUserData } from "../api/users";
 import Button from "../components/common/Button";
 import type { SignUpFormData } from "../forms/SignUpForm";
@@ -22,6 +20,7 @@ import { useAppNavigation } from "../hooks/useAppNavigation";
 import { showToast } from "../libs/toast";
 import { setToken } from "../libs/token";
 import { useUserStore } from "../stores/userStore";
+import useSignUp from "../queries/useSignUp";
 
 const SignUpScreen = () => {
 	const navigation = useAppNavigation();
@@ -36,60 +35,56 @@ const SignUpScreen = () => {
 
 	const setUser = useUserStore((state) => state.setUser);
 
-	const { mutate: _signUp, isPending } = useMutation({
-		mutationFn: async ({
-			email,
-			password,
-			nickName,
-		}: {
-			email: string;
-			password: string;
-			nickName: string;
-		}) => {
-			const { accessToken } = await signUp({ email, password, name: nickName });
-
+	const { mutate: _signUp, isPending } = useSignUp({
+		onSuccess: async ({ accessToken }) => {
 			const saved = await setToken(accessToken);
+
 			if (!saved) {
-				throw new Error("TOKEN_SAVE_FAILED");
+				showToast("토큰을 저장하지 못했습니다. 다시 시도해주세요.", "error");
+				return;
 			}
+
 			apiClient.setToken(accessToken);
+
 			const userData = await getMyUserData();
 
 			if (!userData) {
-				throw new Error("USER_DATA_FAILED");
+				showToast(
+					"사용자 정보를 가져올 수 없습니다. 다시 시도해주세요.",
+					"error",
+				);
+				return;
 			}
-			return userData;
-		},
-		onSuccess: (userData) => {
+
 			setUser(userData);
-			navigation.navigate("Home");
+
+			showToast("회원가입이 완료되었습니다.", "success");
+
+			navigation.reset({
+				index: 0,
+				routes: [{ name: "Home" }],
+			}); // NOTE: 뒤로가기로 돌아오는 경우를 막기 위해 reset 사용
 		},
-		onError: (err) => {
-			if (err instanceof Error) {
-				if (err.message === "TOKEN_SAVE_FAILED") {
-					navigation.navigate("SignIn");
-					return;
-				}
-				if (err.message === "USER_DATA_FAILED") {
-					showToast(
-						"사용자 정보를 가져올 수 없습니다. 다시 시도해주세요.",
-						"error",
-					);
-					return;
-				}
+		onError: (error) => {
+			if (axios.isAxiosError(error) && error.response?.status === 409) {
+				setError("email", {
+					type: "manual",
+					message: "이미 사용 중인 이메일입니다.",
+				});
+			} else {
+				showToast("네트워크 오류입니다. 다시 시도해주세요.", "error");
 			}
-			if (axios.isAxiosError(err)) {
-				if (err.response?.status === 409) {
-					setError("email", {
-						type: "manual",
-						message: "이미 사용 중인 이메일입니다.",
-					});
-					return;
-				}
-			}
-			showToast("네트워크 오류 입니다 다시 시도해 주세요.", "error");
 		},
 	});
+
+	const handlePressSignUp = async () => {
+		handleSubmit(
+			(data) => {
+				_signUp(SignUpForm.formToRequest(data));
+			},
+			(errors) => console.log("validation errors:", errors), // TODO: 콘솔 지우고 에러처리 하기
+		)();
+	};
 
 	return (
 		<FormProvider {...methods}>
@@ -107,9 +102,7 @@ const SignUpScreen = () => {
 							<SignUpForm />
 							<Button
 								label="회원가입"
-								onPress={handleSubmit((data) => {
-									_signUp(data);
-								})}
+								onPress={handlePressSignUp}
 								disabled={isPending}
 							/>
 							<View style={styles.bottomMessage}>

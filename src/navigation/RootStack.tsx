@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import apiClient from "../api/apiClient";
 import { getMyUserData } from "../api/users";
 import { getToken } from "../libs/token";
@@ -7,7 +8,7 @@ import HomeScreen from "../screens/HomeScreen";
 import SignInScreen from "../screens/SignInScreen";
 import SignUpScreen from "../screens/SignUpScreen";
 import { useUserStore } from "../stores/userStore";
-import { useQuery } from "@tanstack/react-query";
+import useGetMyUserData from "../queries/useGetMyUserData";
 
 export type RootStackParamList = {
 	Home: undefined;
