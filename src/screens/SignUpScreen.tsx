@@ -11,16 +11,13 @@ import {
 	Text,
 	View,
 } from "react-native";
-import apiClient from "../api/apiClient";
-import { signUp } from "../api/auth";
-import { getMyUserData } from "../api/users";
 import Button from "../components/common/Button";
 import type { SignUpFormData } from "../forms/SignUpForm";
 import SignUpForm from "../forms/SignUpForm";
 import { useAppNavigation } from "../hooks/useAppNavigation";
+import { showToast } from "../libs/toast";
 import { setToken } from "../libs/token";
-import { useUserStore } from "../stores/userStore";
-import { showErrorToast } from "../libs/toast";
+import useSignUp from "../queries/useSignUp";
 
 const SignUpScreen = () => {
 	const navigation = useAppNavigation();
@@ -33,41 +30,33 @@ const SignUpScreen = () => {
 
 	const { handleSubmit, setError } = methods;
 
-	const setUser = useUserStore((state) => state.setUser);
+	const { mutate: _signUp, isPending } = useSignUp({
+		onSuccess: async ({ accessToken }) => {
+			const saved = await setToken(accessToken);
 
-	const _signUp = async (email: string, password: string, nickName: string) => {
-		try {
-			const response = await signUp({
-				email: email,
-				password: password,
-				name: nickName,
-			});
-			const saved = await setToken(response.accessToken);
 			if (!saved) {
-				navigation.navigate("SignIn");
+				showToast("토큰을 저장하지 못했습니다. 다시 시도해주세요.", "error");
 				return;
 			}
-			apiClient.setToken(response.accessToken);
-			const userData = await getMyUserData();
 
-			if (!userData) {
-				showErrorToast("사용자 정보를 가져올수 없습니다. 다시 시도해주세요.");
-				return;
+			navigation.push("AuthCheck");
+		},
+		onError: (error) => {
+			if (axios.isAxiosError(error) && error.response?.status === 409) {
+				setError("email", {
+					type: "manual",
+					message: "이미 사용 중인 이메일입니다.",
+				});
+			} else {
+				showToast("네트워크 오류입니다. 다시 시도해주세요.", "error");
 			}
-			setUser(userData);
+		},
+	});
 
-			navigation.navigate("Home");
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				if (err?.response?.status === 409) {
-					setError("email", {
-						type: "manual",
-						message: "이미 사용 중인 이메일입니다.",
-					});
-				}
-			}
-			showErrorToast("네트워크 오류 입니다 다시 시도해 주세요.");
-		}
+	const handlePressSignUp = async () => {
+		handleSubmit((data) => {
+			_signUp(SignUpForm.formToRequest(data));
+		})();
 	};
 
 	return (
@@ -86,9 +75,8 @@ const SignUpScreen = () => {
 							<SignUpForm />
 							<Button
 								label="회원가입"
-								onPress={handleSubmit((data) => {
-									_signUp(data.email, data.password, data.nickName);
-								})}
+								onPress={handlePressSignUp}
+								disabled={isPending}
 							/>
 							<View style={styles.bottomMessage}>
 								<View>

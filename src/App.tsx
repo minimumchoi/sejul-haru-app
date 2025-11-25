@@ -10,17 +10,21 @@ import { StatusBar, useColorScheme } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import RootStack from "./navigation/RootStack";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 function App() {
 	const isDarkMode = useColorScheme() === "dark";
+	const queryClient = new QueryClient();
 
 	return (
 		<SafeAreaProvider>
 			<StatusBar barStyle={isDarkMode ? "light-content" : "dark-content"} />
-			<NavigationContainer>
-				<RootStack />
-			</NavigationContainer>
-			<Toast />
+			<QueryClientProvider client={queryClient}>
+				<NavigationContainer>
+					<RootStack />
+				</NavigationContainer>
+				<Toast />
+			</QueryClientProvider>
 		</SafeAreaProvider>
 	);
 }

@@ -10,16 +10,13 @@ import {
 	StyleSheet,
 	View,
 } from "react-native";
-import apiClient from "../api/apiClient";
-import { signIn } from "../api/auth";
-import { getMyUserData } from "../api/users";
 import Button from "../components/common/Button";
 import type { SignInFormData } from "../forms/SignInForm";
 import SignInForm from "../forms/SignInForm";
 import { useAppNavigation } from "../hooks/useAppNavigation";
-import { showErrorToast } from "../libs/toast";
+import { showToast } from "../libs/toast";
 import { setToken } from "../libs/token";
-import { useUserStore } from "../stores/userStore";
+import useSignIn from "../queries/useSignIn";
 
 const SignInScreen = () => {
 	const navigation = useAppNavigation();
@@ -32,38 +29,33 @@ const SignInScreen = () => {
 
 	const { handleSubmit, setError } = methods;
 
-	const setUser = useUserStore((state) => state.setUser);
-
-	const _signIn = async (email: string, password: string) => {
-		try {
-			const response = await signIn({ email: email, password: password });
-			const saved = await setToken(response.accessToken);
+	const { mutate: _signIn, isPending } = useSignIn({
+		onSuccess: async ({ accessToken }) => {
+			const saved = await setToken(accessToken);
 
 			if (!saved) {
-				showErrorToast("토큰을 저장하지 못했습니다. 다시 시도해주세요.");
+				showToast("토큰을 저장하지 못했습니다. 다시 시도해주세요.", "error");
 				return;
 			}
-			apiClient.setToken(response.accessToken);
-			const userData = await getMyUserData();
 
-			if (!userData) {
-				showErrorToast("사용자 정보를 가져올수 없습니다. 다시 시도해주세요.");
-				return;
+			navigation.push("AuthCheck");
+		},
+		onError: (error) => {
+			if (axios.isAxiosError(error) && error.response?.status === 401) {
+				setError("root", {
+					type: "manual",
+					message: "이메일 또는 비밀번호가 올바르지 않습니다.",
+				});
+			} else {
+				showToast("네트워크 오류입니다. 다시 시도해주세요.", "error");
 			}
-			setUser(userData);
+		},
+	});
 
-			navigation.navigate("Home");
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				if (err?.response?.status === 401) {
-					setError("root", {
-						type: "manual",
-						message: "이메일 또는 비밀번호가 올바르지 않습니다.",
-					});
-				}
-			}
-			showErrorToast("네트워크 오류 입니다 다시 시도해 주세요.");
-		}
+	const handlePressSignIn = async () => {
+		handleSubmit((data) => {
+			_signIn(data);
+		})();
 	};
 
 	return (
@@ -82,9 +74,8 @@ const SignInScreen = () => {
 							<SignInForm />
 							<Button
 								label="로그인"
-								onPress={handleSubmit((data) => {
-									_signIn(data.email, data.password);
-								})}
+								onPress={handlePressSignIn}
+								disabled={isPending}
 							/>
 						</View>
 					</ScrollView>

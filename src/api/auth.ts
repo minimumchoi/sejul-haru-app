@@ -1,12 +1,12 @@
 import apiClient from "./apiClient";
 
-type SignUpRequest = {
+export type SignUpRequest = {
 	email: string;
 	password: string;
 	name: string;
 };
 
-type SignUpResponse = {
+export type SignUpResponse = {
 	accessToken: string;
 };
 
@@ -18,12 +18,12 @@ export const signUp = async (
 	return response.data;
 };
 
-type SignInRequest = {
+export type SignInRequest = {
 	email: string;
 	password: string;
 };
 
-type SignInResponse = {
+export type SignInResponse = {
 	accessToken: string;
 };
 
