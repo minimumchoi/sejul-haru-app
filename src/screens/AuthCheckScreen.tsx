@@ -1,11 +1,11 @@
 import { useEffect } from "react";
-import { View, ActivityIndicator } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 import apiClient from "../api/apiClient";
-import { getToken } from "../libs/token";
 import { useAppNavigation } from "../hooks/useAppNavigation";
-import { useUserStore } from "../stores/userStore";
 import { showToast } from "../libs/toast";
+import { getToken } from "../libs/token";
 import useGetMyUserData from "../queries/useGetMyUserData";
+import { useUserStore } from "../stores/userStore";
 
 const AuthCheckScreen = () => {
 	const navigation = useAppNavigation();
@@ -32,7 +32,11 @@ const AuthCheckScreen = () => {
 			if (userData) {
 				setUser(userData);
 
-				showToast("환영합니다🍀", "success"); // TODO: 하루를 정리하러 들어온 거니까 어울리는 문구 고민해보기
+				showToast(
+					`${userData.name}님 오늘 하루는 어떠셨나요? 🍀`,
+
+					"success",
+				);
 
 				navigation.reset({
 					index: 0,

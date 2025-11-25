@@ -6,7 +6,7 @@ export const showToast = (text: string, type: ToastType) => {
 	Toast.show({
 		type,
 		text1: text,
-		visibilityTime: 2000,
+		visibilityTime: 2500,
 		topOffset: 70,
 	});
 };
