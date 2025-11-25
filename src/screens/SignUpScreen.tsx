@@ -54,12 +54,9 @@ const SignUpScreen = () => {
 	});
 
 	const handlePressSignUp = async () => {
-		handleSubmit(
-			(data) => {
-				_signUp(SignUpForm.formToRequest(data));
-			},
-			(errors) => console.log("validation errors:", errors), // TODO: 콘솔 지우고 에러처리 하기
-		)();
+		handleSubmit((data) => {
+			_signUp(SignUpForm.formToRequest(data));
+		})();
 	};
 
 	return (

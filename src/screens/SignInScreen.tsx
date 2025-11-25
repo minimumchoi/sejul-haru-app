@@ -53,12 +53,9 @@ const SignInScreen = () => {
 	});
 
 	const handlePressSignIn = async () => {
-		handleSubmit(
-			(data) => {
-				_signIn(data);
-			},
-			(errors) => console.log("validation errors:", errors), // TODO: 콘솔 지우고 에러처리 하기
-		)();
+		handleSubmit((data) => {
+			_signIn(data);
+		})();
 	};
 
 	return (
