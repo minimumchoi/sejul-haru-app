@@ -1,14 +1,5 @@
+import type { Diary } from "../types/diary";
 import apiClient from "./apiClient";
-
-export type Diary = {
-	_id: string;
-	user: string;
-	title: string;
-	content: string;
-	date: number;
-	createdAt: string;
-	updatedAt: string;
-};
 
 export type GetDiariesResponse = Diary[];
 
