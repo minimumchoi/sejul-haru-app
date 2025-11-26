@@ -4,7 +4,7 @@ import { getMyDiaries } from "../api/diaries";
 import type { QueryHookOptions } from "../types/queries";
 
 const useGetMyDiaries = (
-	options?: QueryHookOptions<GetDiariesResponse, Error, void>,
+	options?: QueryHookOptions<GetDiariesResponse, Error, GetDiariesResponse>,
 ) => {
 	return useQuery({
 		...options,
