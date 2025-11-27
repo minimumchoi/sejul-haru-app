@@ -15,7 +15,7 @@ import DiaryPreview from "./DiaryPreview";
 const Calendar = () => {
 	const navigation = useAppNavigation();
 
-	const { data, error, isLoading } = useGetMyDiaries({ retry: 3 });
+	const { data, error, isLoading } = useGetMyDiaries();
 
 	const {
 		currentYear,
