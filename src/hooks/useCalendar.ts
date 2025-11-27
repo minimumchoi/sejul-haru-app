@@ -4,9 +4,11 @@ import type { GetDiariesResponse } from "../api/diaries";
 export const useCalendar = (diaries: GetDiariesResponse | undefined) => {
 	const today = new Date();
 
-	const [currentYear, setCurrentYear] = useState(today.getFullYear());
-	const [currentMonth, setCurrentMonth] = useState(today.getMonth() + 1);
-	const [selectedDate, setSelectedDate] = useState<number | null>(null);
+	const [currentYear, setCurrentYear] = useState<number>(today.getFullYear());
+	const [currentMonth, setCurrentMonth] = useState<number>(
+		today.getMonth() + 1,
+	);
+	const [selectedDate, setSelectedDate] = useState<number>(today.getDate());
 
 	const calendarWeekRows = useMemo(() => {
 		const daysInMonth = new Date(currentYear, currentMonth, 0).getDate();
@@ -47,7 +49,7 @@ export const useCalendar = (diaries: GetDiariesResponse | undefined) => {
 	}, [currentMonth, currentYear, diaries]);
 
 	const selectedDiary = useMemo(() => {
-		if (!selectedDate || !diaries) return null;
+		if (!diaries) return null;
 
 		return diaries.find((item) => {
 			const diaryDate = new Date(item.date);
