@@ -38,6 +38,7 @@ const Calendar = () => {
 
 	if (error) {
 		showToast("일기를 불러오지 못했습니다", "error");
+		return null;
 	}
 
 	const handlePostDiary = () => {
@@ -63,9 +64,8 @@ const Calendar = () => {
 								date={date}
 								isToday={isToday}
 								isSelected={isSelected}
-								disabled={!date}
 								hasDiary={hasDiary}
-								onPress={() => setSelectedDate(date)}
+								onPress={() => date && setSelectedDate(date)}
 							/>
 						);
 					})}

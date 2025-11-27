@@ -4,39 +4,33 @@ interface DateCellProps {
 	date: number | null;
 	isToday: boolean;
 	isSelected: boolean;
-	onPress: () => void;
-	disabled: boolean;
 	hasDiary: boolean;
+	onPress: () => void;
 }
 
 const DateCell = ({
 	date,
 	isToday,
 	isSelected,
-	onPress,
-	disabled,
 	hasDiary,
+	onPress,
 }: DateCellProps) => {
+	if (!date) return <View style={styles.cellContainer} />;
+
 	return (
-		<TouchableOpacity
-			style={styles.cellContainer}
-			onPress={onPress}
-			disabled={disabled}
-		>
-			{date && (
-				<View
-					style={[
-						styles.dateCircle,
-						isToday && styles.todayBorder,
-						isSelected && styles.selectedBackground,
-					]}
-				>
-					<Text style={[styles.dateText, isSelected && styles.selectedText]}>
-						{date || ""}
-					</Text>
-					{hasDiary && <View style={styles.diaryMark} />}
-				</View>
-			)}
+		<TouchableOpacity style={styles.cellContainer} onPress={onPress}>
+			<View
+				style={[
+					styles.dateCircle,
+					isToday && styles.todayBorder,
+					isSelected && styles.selectedBackground,
+				]}
+			>
+				<Text style={[styles.dateText, isSelected && styles.selectedText]}>
+					{date || ""}
+				</Text>
+				{hasDiary && <View style={styles.diaryMark} />}
+			</View>
 		</TouchableOpacity>
 	);
 };
