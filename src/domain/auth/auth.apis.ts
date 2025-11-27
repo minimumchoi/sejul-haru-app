@@ -1,4 +1,4 @@
-import apiClient from "./apiClient";
+import apiClient from "../../common/libs/apiClient";
 
 export type SignUpRequest = {
 	email: string;
