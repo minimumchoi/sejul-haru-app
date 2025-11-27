@@ -1,7 +1,7 @@
 import { Controller, useFormContext } from "react-hook-form";
 import { StyleSheet, Text, View } from "react-native";
 import { z } from "zod";
-import Input from "../components/common/Input";
+import Input from "../../../common/components/Input";
 
 const SignInForm = () => {
 	const { control, formState } = useFormContext<SignInFormData>();

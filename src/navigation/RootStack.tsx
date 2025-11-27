@@ -1,9 +1,9 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import AuthCheckScreen from "../screens/AuthCheckScreen";
-import CreateDiaryScreen from "../screens/CreateDiaryScreen";
-import HomeScreen from "../screens/HomeScreen";
-import SignInScreen from "../screens/SignInScreen";
-import SignUpScreen from "../screens/SignUpScreen";
+import AuthCheckScreen from "../domain/auth/screens/AuthCheckScreen";
+import SignInScreen from "../domain/auth/screens/SignInScreen";
+import SignUpScreen from "../domain/auth/screens/SignUpScreen";
+import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
+import HomeScreen from "../domain/diary/screens/HomeScreen";
 
 export type RootStackParamList = {
 	AuthCheck: undefined;

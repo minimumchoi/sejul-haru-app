@@ -1,4 +1,4 @@
-import Calendar from "../components/calendar/Calendar";
+import Calendar from "../components/Calendar";
 
 const HomeScreen = () => {
 	return <Calendar />;
