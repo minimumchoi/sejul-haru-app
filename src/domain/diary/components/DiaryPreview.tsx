@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import type { Diary } from "../types/diary";
+import type { Diary } from "../diary.types";
 
 const DiaryPreview = ({ date, content }: Diary) => {
 	const diaryDate = new Date(date);

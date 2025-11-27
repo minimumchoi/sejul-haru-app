@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import type { MutationHookOptions } from "../../../common/types/queries";
-import { signUp, type SignUpRequest, type SignUpResponse } from "../api/auth";
+import { signUp, type SignUpRequest, type SignUpResponse } from "../auth.apis";
 
 const useSignUp = (
 	options?: MutationHookOptions<SignUpResponse, Error, SignUpRequest>,

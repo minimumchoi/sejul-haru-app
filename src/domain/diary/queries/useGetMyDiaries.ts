@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import type { QueryHookOptions } from "../../../common/types/queries";
-import { type GetDiariesResponse, getMyDiaries } from "../api/diaries";
+import { type GetDiariesResponse, getMyDiaries } from "../diary.apis";
 
 const useGetMyDiaries = (
 	options?: QueryHookOptions<GetDiariesResponse, Error, GetDiariesResponse>,

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { GetDiariesResponse } from "../api/diaries";
+import type { GetDiariesResponse } from "../diary.apis";
 
 export const useCalendar = (diaries: GetDiariesResponse | undefined) => {
 	const today = new Date();

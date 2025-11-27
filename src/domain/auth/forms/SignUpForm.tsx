@@ -2,7 +2,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import { StyleSheet, View } from "react-native";
 import { z } from "zod";
 import Input from "../../../common/components/Input";
-import type { SignUpRequest } from "../api/auth";
+import type { SignUpRequest } from "../auth.apis";
 
 const SignUpForm = () => {
 	const { control } = useFormContext<SignUpFormData>();
