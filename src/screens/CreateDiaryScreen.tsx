@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 
-const PostScreen = () => {
+const CreateDiaryScreen = () => {
 	return (
 		<View>
 			<Text>포스팅스크린</Text>
@@ -8,4 +8,4 @@ const PostScreen = () => {
 	);
 };
 
-export default PostScreen;
+export default CreateDiaryScreen;
