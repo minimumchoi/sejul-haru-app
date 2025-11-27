@@ -1,14 +1,16 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import AuthCheckScreen from "../screens/AuthCheckScreen";
-import HomeScreen from "../screens/HomeScreen";
-import SignInScreen from "../screens/SignInScreen";
-import SignUpScreen from "../screens/SignUpScreen";
+import AuthCheckScreen from "../domain/auth/screens/AuthCheckScreen";
+import SignInScreen from "../domain/auth/screens/SignInScreen";
+import SignUpScreen from "../domain/auth/screens/SignUpScreen";
+import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
+import HomeScreen from "../domain/diary/screens/HomeScreen";
 
 export type RootStackParamList = {
 	AuthCheck: undefined;
 	Home: undefined;
 	SignIn: undefined;
 	SignUp: undefined;
+	PostDiary: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -41,6 +43,7 @@ const RootStack = () => {
 				component={SignUpScreen}
 				options={{ headerShown: false }}
 			/>
+			<Stack.Screen name="PostDiary" component={CreateDiaryScreen} />
 		</Stack.Navigator>
 	);
 };

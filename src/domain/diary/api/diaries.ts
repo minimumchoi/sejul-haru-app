@@ -1,5 +1,5 @@
+import apiClient from "../../../common/libs/apiClient";
 import type { Diary } from "../types/diary";
-import apiClient from "./apiClient";
 
 export type GetDiariesResponse = Diary[];
 

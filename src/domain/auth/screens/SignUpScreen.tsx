@@ -11,12 +11,12 @@ import {
 	Text,
 	View,
 } from "react-native";
-import Button from "../components/common/Button";
+import Button from "../../../common/components/Button";
+import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
+import { showToast } from "../../../common/libs/toast";
+import { setToken } from "../../../common/libs/token";
 import type { SignUpFormData } from "../forms/SignUpForm";
 import SignUpForm from "../forms/SignUpForm";
-import { useAppNavigation } from "../hooks/useAppNavigation";
-import { showToast } from "../libs/toast";
-import { setToken } from "../libs/token";
 import useSignUp from "../queries/useSignUp";
 
 const SignUpScreen = () => {

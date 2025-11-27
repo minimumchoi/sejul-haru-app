@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
-import apiClient from "../api/apiClient";
-import { useAppNavigation } from "../hooks/useAppNavigation";
-import { showToast } from "../libs/toast";
-import { getToken } from "../libs/token";
-import useGetMyUserData from "../queries/useGetMyUserData";
-import { useUserStore } from "../stores/userStore";
+import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
+import apiClient from "../../../common/libs/apiClient";
+import { showToast } from "../../../common/libs/toast";
+import { getToken } from "../../../common/libs/token";
+import useGetMyUserData from "../../user/queries/useGetMyUserData";
+import { useUserStore } from "../../user/stores/userStore";
 
 const AuthCheckScreen = () => {
 	const navigation = useAppNavigation();
