@@ -16,13 +16,13 @@ const DiaryForm = ({
 	return (
 		<>
 			<TextInput
-				style={styles.title}
+				style={[styles.title, styles.layout]}
 				placeholder={"제목"}
 				value={title}
 				onChangeText={onTitleChange}
 			/>
 			<TextInput
-				style={styles.container}
+				style={[styles.container, styles.layout]}
 				multiline={true}
 				placeholder={"오늘 하루를 세줄로 남겨보세요."}
 				allowFontScaling={false}
@@ -35,19 +35,14 @@ const DiaryForm = ({
 };
 
 const styles = StyleSheet.create({
+	layout: { marginHorizontal: 40, marginTop: 20, padding: 10 },
 	title: {
-		marginHorizontal: 40,
-		marginTop: 20,
 		fontSize: 22,
-		padding: 10,
 	},
 	container: {
-		marginHorizontal: 40,
-		marginTop: 20,
 		fontSize: 16,
 		height: 130,
 		textAlignVertical: "top",
-		padding: 10,
 	},
 });
 
