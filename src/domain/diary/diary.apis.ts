@@ -1,10 +1,18 @@
 import apiClient from "../../common/libs/apiClient";
 import type { Diary } from "./diary.types";
 
-export type GetDiariesResponse = Diary[];
+export type createDiaryResponse = Diary;
 
-export const getMyDiaries = async (): Promise<GetDiariesResponse> => {
-	const response = await apiClient.get("/diary");
+export type createDiaryRequest = {
+	title: string;
+	content: string;
+	date: number;
+};
+
+export const createMyDiary = async (
+	params: createDiaryRequest,
+): Promise<createDiaryResponse> => {
+	const response = await apiClient.post(`/diary`, params);
 
 	return response.data;
 };
@@ -13,6 +21,14 @@ export type GetDiaryResponse = Diary;
 
 export const getMyDiary = async (id: string): Promise<GetDiaryResponse> => {
 	const response = await apiClient.get(`/diary/${id}`);
+
+	return response.data;
+};
+
+export type GetDiariesResponse = Diary[];
+
+export const getMyDiaries = async (): Promise<GetDiariesResponse> => {
+	const response = await apiClient.get("/diary");
 
 	return response.data;
 };
