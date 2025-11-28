@@ -16,7 +16,7 @@ import DiaryPreview from "./DiaryPreview";
 const Calendar = () => {
 	const navigation = useAppNavigation();
 
-	const { data, error, isLoading } = useGetMyDiaries({ retry: 3 });
+	const { data, error, isLoading } = useGetMyDiaries();
 
 	const {
 		currentYear,
@@ -42,8 +42,10 @@ const Calendar = () => {
 		return null;
 	}
 
-	const handlePostDiary = () => {
-		navigation.push("PostDiary");
+	const handleCreateDiary = () => {
+		navigation.push("CreateDiary", {
+			dateStr: `${currentYear}.${currentMonth}.${selectedDate}`,
+		});
 	};
 
 	return (
@@ -75,7 +77,7 @@ const Calendar = () => {
 
 			<View style={styles.previewContainer}>
 				{selectedDiary && <DiaryPreview {...selectedDiary} />}
-				<Pressable onPress={handlePostDiary} style={styles.postButton} />
+				<Pressable onPress={handleCreateDiary} style={styles.postButton} />
 			</View>
 		</View>
 	);
