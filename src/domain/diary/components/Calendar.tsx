@@ -38,11 +38,22 @@ const Calendar = () => {
 	}
 
 	if (error) {
-		showToast("일기를 불러오지 못했습니다", "error");
+		showToast("일기를 불러오지 못했습니다.", "error");
 		return null;
 	}
 
 	const handleCreateDiary = () => {
+		const today = new Date();
+		today.setHours(0, 0, 0, 0);
+
+		const target = new Date(currentYear, currentMonth - 1, selectedDate);
+		target.setHours(0, 0, 0, 0);
+
+		if (target > today) {
+			showToast("미래 날짜에는 일기를 작성할 수 없습니다.", "info");
+			return;
+		}
+
 		navigation.push("CreateDiary", {
 			dateStr: `${currentYear}.${currentMonth}.${selectedDate}`,
 		});

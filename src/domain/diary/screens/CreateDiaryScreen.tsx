@@ -41,7 +41,7 @@ const CreateDiaryScreen = ({
 			queryClient.invalidateQueries({ queryKey: ["myDiaries"] });
 		},
 		onError: () => {
-			showToast("일기 저장에 실패하였습니다", "error");
+			showToast("일기 저장에 실패하였습니다.", "error");
 		},
 	});
 
