@@ -72,6 +72,8 @@ export const useCalendar = (diaries: GetDiariesResponse | undefined) => {
 		currentYear,
 		currentMonth,
 		selectedDate,
+		setCurrentYear,
+		setCurrentMonth,
 		setSelectedDate,
 		calendarWeekRows,
 		datesWithDiary,

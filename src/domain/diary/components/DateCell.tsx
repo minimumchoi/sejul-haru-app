@@ -37,13 +37,13 @@ const DateCell = ({
 
 const styles = StyleSheet.create({
 	cellContainer: {
-		width: 43,
-		height: 64,
+		width: 45,
+		height: 65,
 		margin: 2,
 	},
 	dateCircle: {
-		width: 43,
-		height: 43,
+		width: 45,
+		height: 45,
 		borderRadius: 50,
 		justifyContent: "center",
 		alignItems: "center",
@@ -67,8 +67,8 @@ const styles = StyleSheet.create({
 	diaryMark: {
 		position: "absolute",
 		top: 35,
-		width: 6,
-		height: 6,
+		width: 5,
+		height: 5,
 		borderRadius: 3,
 		backgroundColor: "#00D09E",
 	},
