@@ -3,7 +3,7 @@ import { ActivityIndicator, View } from "react-native";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import apiClient from "../../../common/libs/apiClient";
 import { showToast } from "../../../common/libs/toast";
-import { getToken } from "../../../common/libs/token";
+import { clearToken, getToken } from "../../../common/libs/token";
 import useGetMyUserData from "../../user/queries/useGetMyUserData";
 import { useUserStore } from "../../user/stores/userStore";
 
@@ -27,22 +27,22 @@ const AuthCheckScreen = () => {
 
 			apiClient.setToken(token);
 
-			const userData = await getMyUserData();
+			try {
+				const userData = await getMyUserData();
 
-			if (userData) {
 				setUser(userData);
 
-				showToast(
-					`${userData.name}님 오늘 하루는 어떠셨나요? 🍀`,
-
-					"success",
-				);
+				showToast(`${userData.name}님 오늘 하루는 어떠셨나요? 🍀`, "success");
 
 				navigation.reset({
 					index: 0,
 					routes: [{ name: "Home" }],
 				});
-			} else {
+			} catch {
+				showToast("인증 정보가 만료되었습니다.", "error");
+				await clearToken();
+				apiClient.clearToken();
+
 				navigation.reset({
 					index: 0,
 					routes: [{ name: "SignUp" }],
