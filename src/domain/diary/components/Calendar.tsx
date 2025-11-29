@@ -52,6 +52,11 @@ const Calendar = () => {
 		navigation.push("PostDiary");
 	};
 
+	const handleConfirmMonthYear = (year: number, month: number) => {
+		setCurrentYear(year);
+		setCurrentMonth(month);
+	};
+
 	return (
 		<View style={styles.container}>
 			<View style={styles.header}>
@@ -68,9 +73,8 @@ const Calendar = () => {
 			<SetMonthYearModal
 				currentYear={currentYear}
 				isVisible={isMonthYearModalOpen}
-				setYear={setCurrentYear}
-				setMonth={setCurrentMonth}
-				setModalVisible={setIsMonthYearModalOpen}
+				onConfirm={handleConfirmMonthYear}
+				onClose={() => setIsMonthYearModalOpen(false)}
 			/>
 
 			{calendarWeekRows.map((week, weekIndex) => (

@@ -4,34 +4,34 @@ import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 type SetMonthYearModalProps = {
 	isVisible: boolean;
 	currentYear: number;
-	setYear: React.Dispatch<React.SetStateAction<number>>;
-	setMonth: React.Dispatch<React.SetStateAction<number>>;
-	setModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
+	onConfirm: (year: number, month: number) => void;
+	onClose: () => void;
 };
 
 const SetMonthYearModal = ({
 	isVisible,
 	currentYear,
-	setYear,
-	setMonth,
-	setModalVisible,
+	onConfirm,
+	onClose,
 }: SetMonthYearModalProps) => {
 	const [selectedYear, setSelectedYear] = useState<number>(currentYear);
 
 	const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 	const handleChangeYear = (diff: number) => {
-		setSelectedYear((prev) => prev + diff);
+		const realCurrentYear = new Date().getFullYear();
+		setSelectedYear((prev) =>
+			prev + diff > realCurrentYear ? prev : prev + diff,
+		);
 	};
 
 	const handleSelectMonth = (month: number) => {
-		setYear(selectedYear);
-		setMonth(month);
-		setModalVisible(false);
+		onConfirm(selectedYear, month);
+		onClose();
 	};
 
 	const handleCloseModal = () => {
-		setModalVisible(false);
+		onClose();
 		setSelectedYear(currentYear);
 	};
 
