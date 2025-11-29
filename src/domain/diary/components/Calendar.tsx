@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
 	ActivityIndicator,
 	Pressable,
@@ -5,23 +6,28 @@ import {
 	Text,
 	View,
 } from "react-native";
-
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import { useCalendar } from "../hooks/useCalendar";
 import useGetMyDiaries from "../queries/useGetMyDiaries";
 import DateCell from "./DateCell";
 import DiaryPreview from "./DiaryPreview";
+import SetMonthYearModal from "./SetMonthYearModal";
 
 const Calendar = () => {
 	const navigation = useAppNavigation();
 
-	const { data, error, isLoading } = useGetMyDiaries({ retry: 3 });
+	const [isMonthYearModalOpen, setIsMonthYearModalOpen] =
+		useState<boolean>(false);
+
+	const { data, error, isLoading } = useGetMyDiaries();
 
 	const {
 		currentYear,
 		currentMonth,
 		selectedDate,
+		setCurrentYear,
+		setCurrentMonth,
 		setSelectedDate,
 		calendarWeekRows,
 		datesWithDiary,
@@ -46,11 +52,30 @@ const Calendar = () => {
 		navigation.push("PostDiary");
 	};
 
+	const handleConfirmMonthYear = (year: number, month: number) => {
+		setCurrentYear(year);
+		setCurrentMonth(month);
+	};
+
 	return (
 		<View style={styles.container}>
-			<Text style={styles.monthTitle}>
-				{currentYear}년 {currentMonth}월
-			</Text>
+			<View style={styles.header}>
+				<Text style={styles.monthTitle}>
+					{currentYear}년 {currentMonth}월
+				</Text>
+				<Pressable
+					onPress={() => {
+						setIsMonthYearModalOpen(true);
+					}}
+					style={styles.changeMonthYear}
+				/>
+			</View>
+			<SetMonthYearModal
+				currentYear={currentYear}
+				isVisible={isMonthYearModalOpen}
+				onConfirm={handleConfirmMonthYear}
+				onClose={() => setIsMonthYearModalOpen(false)}
+			/>
 
 			{calendarWeekRows.map((week, weekIndex) => (
 				<View key={weekIndex} style={styles.weekRow}>
@@ -88,12 +113,24 @@ const styles = StyleSheet.create({
 		paddingVertical: 20,
 		alignItems: "center",
 	},
-	monthTitle: {
+	header: {
+		flexDirection: "row",
+		alignSelf: "flex-start",
+		alignItems: "center",
+		justifyContent: "center",
 		marginBottom: 20,
+		gap: 10,
+	},
+	monthTitle: {
 		fontSize: 22,
 		fontWeight: "700",
-		textAlign: "center",
-		alignSelf: "flex-start",
+	},
+	changeMonthYear: {
+		width: 20,
+		height: 20,
+		borderRadius: 50,
+		backgroundColor: "#a2a2a2ff",
+		alignSelf: "center",
 	},
 	weekRow: {
 		flexDirection: "row",
