@@ -21,7 +21,6 @@ const Calendar = () => {
 		useState<boolean>(false);
 
 	const { data, error, isLoading } = useGetMyDiaries();
-	const { data, error, isLoading } = useGetMyDiaries();
 
 	const {
 		currentYear,
