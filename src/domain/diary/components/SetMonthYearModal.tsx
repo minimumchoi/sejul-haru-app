@@ -17,9 +17,9 @@ const SetMonthYearModal = ({
 	const [selectedYear, setSelectedYear] = useState<number>(currentYear);
 
 	const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
+	const realCurrentYear = new Date().getFullYear();
 
 	const handleChangeYear = (diff: number) => {
-		const realCurrentYear = new Date().getFullYear();
 		setSelectedYear((prev) =>
 			prev + diff > realCurrentYear ? prev : prev + diff,
 		);
@@ -54,15 +54,31 @@ const SetMonthYearModal = ({
 					</View>
 
 					<View style={styles.monthContainer}>
-						{MONTHS.map((month) => (
-							<Pressable
-								key={month}
-								style={styles.monthButton}
-								onPress={() => handleSelectMonth(month)}
-							>
-								<Text style={styles.monthText}>{month}</Text>
-							</Pressable>
-						))}
+						{MONTHS.map((month) => {
+							const disabled =
+								selectedYear === realCurrentYear &&
+								month > new Date().getMonth() + 1;
+							return (
+								<Pressable
+									key={month}
+									style={[
+										styles.monthButton,
+										disabled && styles.monthButtonDisabled,
+									]}
+									onPress={() => handleSelectMonth(month)}
+									disabled={disabled}
+								>
+									<Text
+										style={[
+											styles.monthText,
+											disabled && styles.monthTextDisabled,
+										]}
+									>
+										{month}
+									</Text>
+								</Pressable>
+							);
+						})}
 					</View>
 				</View>
 			</View>
@@ -118,6 +134,12 @@ const styles = StyleSheet.create({
 		height: 40,
 		justifyContent: "center",
 		alignItems: "center",
+	},
+	monthButtonDisabled: {
+		opacity: 0.5,
+	},
+	monthTextDisabled: {
+		textDecorationLine: "line-through",
 	},
 	monthText: {
 		fontSize: 16,

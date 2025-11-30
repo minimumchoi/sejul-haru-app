@@ -49,17 +49,6 @@ const Calendar = () => {
 	}
 
 	const handleCreateDiary = () => {
-		const today = new Date();
-		today.setHours(0, 0, 0, 0);
-
-		const target = new Date(currentYear, currentMonth - 1, selectedDate);
-		target.setHours(0, 0, 0, 0);
-
-		if (target > today) {
-			showToast("미래 날짜에는 일기를 작성할 수 없습니다.", "info");
-			return;
-		}
-
 		navigation.push("CreateDiary", {
 			dateStr: `${currentYear}.${currentMonth}.${selectedDate}`,
 		});
@@ -96,6 +85,10 @@ const Calendar = () => {
 						const isToday = date === todayDate;
 						const isSelected = date === selectedDate;
 						const hasDiary = date ? datesWithDiary.has(date) : false;
+						const isFutureDate = date
+							? new Date(currentYear, currentMonth - 1, date) >
+								new Date(new Date().setHours(0, 0, 0, 0))
+							: false;
 
 						return (
 							<DateCell
@@ -104,6 +97,7 @@ const Calendar = () => {
 								isToday={isToday}
 								isSelected={isSelected}
 								hasDiary={hasDiary}
+								disabled={isFutureDate}
 								onPress={() => date && setSelectedDate(date)}
 							/>
 						);

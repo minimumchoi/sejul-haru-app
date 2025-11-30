@@ -5,6 +5,7 @@ interface DateCellProps {
 	isToday: boolean;
 	isSelected: boolean;
 	hasDiary: boolean;
+	disabled: boolean;
 	onPress: () => void;
 }
 
@@ -13,12 +14,17 @@ const DateCell = ({
 	isToday,
 	isSelected,
 	hasDiary,
+	disabled,
 	onPress,
 }: DateCellProps) => {
 	if (!date) return <View style={styles.cellContainer} />;
 
 	return (
-		<TouchableOpacity style={styles.cellContainer} onPress={onPress}>
+		<TouchableOpacity
+			style={styles.cellContainer}
+			onPress={onPress}
+			disabled={disabled}
+		>
 			<View
 				style={[
 					styles.dateCircle,
@@ -26,7 +32,13 @@ const DateCell = ({
 					isSelected && styles.selectedBackground,
 				]}
 			>
-				<Text style={[styles.dateText, isSelected && styles.selectedText]}>
+				<Text
+					style={[
+						styles.dateText,
+						isSelected && styles.selectedText,
+						disabled && styles.disabledText,
+					]}
+				>
 					{date || ""}
 				</Text>
 				{hasDiary && <View style={styles.diaryMark} />}
@@ -63,6 +75,9 @@ const styles = StyleSheet.create({
 	},
 	selectedText: {
 		color: "#ffffff",
+	},
+	disabledText: {
+		opacity: 0.5,
 	},
 	diaryMark: {
 		position: "absolute",
