@@ -1,13 +1,14 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import type { RouteProp } from "@react-navigation/native";
 import { useQueryClient } from "@tanstack/react-query";
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo } from "react";
+import { type FieldErrors, FormProvider, useForm } from "react-hook-form";
 import { Pressable, Text } from "react-native";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import type { RootStackParamList } from "../../../navigation/RootStack";
-import DiaryForm from "../forms/DiaryForm";
+import DiaryForm, { type DiaryFormData } from "../forms/DiaryForm";
 import useCreateMyDiary from "../queries/useCreateMyDiary";
-import type { createDiaryRequest } from "../diary.apis";
 
 type CreateDiaryScreenRouteProp = RouteProp<RootStackParamList, "CreateDiary">;
 
@@ -23,11 +24,13 @@ const CreateDiaryScreen = ({
 		return timestamp;
 	}, [route.params.dateStr]);
 
-	const [diary, setDiary] = useState<createDiaryRequest>({
-		title: "",
-		content: "",
-		date: formattedDate,
+	const methods = useForm<DiaryFormData>({
+		resolver: zodResolver(DiaryForm.schema),
+		defaultValues: DiaryForm.defaultValues,
+		mode: "onSubmit",
 	});
+
+	const { handleSubmit } = methods;
 
 	const navigation = useAppNavigation();
 
@@ -45,37 +48,41 @@ const CreateDiaryScreen = ({
 		},
 	});
 
-	const handleTitleChange = (title: string) => {
-		setDiary((prev) => ({ ...prev, title }));
-	};
+	const onSubmit = useCallback(
+		(data: DiaryFormData) => {
+			_createMyDiary({
+				...data,
+				date: formattedDate,
+			});
+		},
+		[_createMyDiary, formattedDate],
+	);
 
-	const handleContentChange = (content: string) => {
-		setDiary((prev) => ({ ...prev, content }));
-	};
+	const onError = useCallback((errors: FieldErrors<DiaryFormData>) => {
+		if (errors.title?.message) {
+			showToast(errors.title.message, "error");
+		} else if (errors.content?.message) {
+			showToast(errors.content.message, "error");
+		}
+	}, []);
 
 	useLayoutEffect(() => {
-		const handleSubmit = () => {
-			if (!diary.title || !diary.content.trim() || !diary.date) return;
-
-			_createMyDiary(diary);
-		};
-
 		navigation.setOptions({
 			headerRight: () => (
-				<Pressable onPress={handleSubmit} disabled={isPending}>
+				<Pressable
+					onPress={handleSubmit(onSubmit, onError)}
+					disabled={isPending}
+				>
 					<Text>저장</Text>
 				</Pressable>
 			),
 		});
-	}, [navigation, diary, _createMyDiary, isPending]);
+	}, [navigation, isPending, handleSubmit, onSubmit, onError]);
 
 	return (
-		<DiaryForm
-			title={diary.title}
-			content={diary.content}
-			onTitleChange={handleTitleChange}
-			onContentChange={handleContentChange}
-		/>
+		<FormProvider {...methods}>
+			<DiaryForm />
+		</FormProvider>
 	);
 };
 

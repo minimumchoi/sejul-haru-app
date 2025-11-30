@@ -1,37 +1,53 @@
+import { Controller, useFormContext } from "react-hook-form";
 import { StyleSheet, TextInput } from "react-native";
+import { z } from "zod";
 
-type DiaryFormProps = {
-	title: string;
-	content: string;
-	onTitleChange: (title: string) => void;
-	onContentChange: (content: string) => void;
-};
+const DiaryForm = () => {
+	const { control } = useFormContext<DiaryFormData>();
 
-const DiaryForm = ({
-	title,
-	content,
-	onTitleChange,
-	onContentChange,
-}: DiaryFormProps) => {
 	return (
 		<>
-			<TextInput
-				style={[styles.title, styles.layout]}
-				placeholder={"제목"}
-				value={title}
-				onChangeText={onTitleChange}
+			<Controller
+				control={control}
+				name="title"
+				render={({ field: { onChange, value } }) => (
+					<TextInput
+						style={[styles.title, styles.layout]}
+						placeholder={"제목"}
+						value={value}
+						onChangeText={onChange}
+					/>
+				)}
 			/>
-			<TextInput
-				style={[styles.container, styles.layout]}
-				multiline={true}
-				placeholder={"오늘 하루를 세줄로 남겨보세요."}
-				allowFontScaling={false}
-				onChangeText={onContentChange}
-				value={content}
-				maxLength={100}
+			<Controller
+				control={control}
+				name="content"
+				render={({ field: { onChange, value } }) => (
+					<TextInput
+						style={[styles.container, styles.layout]}
+						multiline={true}
+						placeholder={"오늘 하루를 세줄로 남겨보세요."}
+						allowFontScaling={false}
+						onChangeText={onChange}
+						value={value}
+						maxLength={100}
+					/>
+				)}
 			/>
 		</>
 	);
+};
+
+DiaryForm.schema = z.object({
+	title: z.string().min(1, { message: "제목을 입력해주세요" }),
+	content: z.string().min(1, { message: "내용을 입력해주세요" }),
+});
+
+export type DiaryFormData = z.infer<typeof DiaryForm.schema>;
+
+DiaryForm.defaultValues = {
+	title: "",
+	content: "",
 };
 
 const styles = StyleSheet.create({
