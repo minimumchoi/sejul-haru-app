@@ -19,14 +19,12 @@ const TimelineScreen = () => {
 	const [currentYear, setCurrentYear] = useState<number>(
 		new Date().getFullYear(),
 	);
-	const { data: diaries, error, isLoading } = useGetMyDiaries();
+	const { data: diaries = [], error, isLoading } = useGetMyDiaries();
 
 	const navigation = useAppNavigation();
 
 	const currentMonthDiaries = useMemo(() => {
-		if (!diaries) return [];
-
-		return diaries?.filter((item) => {
+		return diaries.filter((item) => {
 			const diaryDate = new Date(item.date);
 			return (
 				diaryDate.getMonth() + 1 === currentMonth &&
@@ -104,7 +102,7 @@ const TimelineScreen = () => {
 
 	return (
 		<ScrollView contentContainerStyle={styles.container}>
-			{currentMonthDiaries?.map((item) => (
+			{currentMonthDiaries.map((item) => (
 				<DiaryPreview key={item.date} {...item} />
 			))}
 		</ScrollView>
