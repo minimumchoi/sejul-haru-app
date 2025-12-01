@@ -44,12 +44,14 @@ const Calendar = () => {
 	}
 
 	if (error) {
-		showToast("일기를 불러오지 못했습니다", "error");
+		showToast("일기를 불러오지 못했습니다.", "error");
 		return null;
 	}
 
-	const handlePostDiary = () => {
-		navigation.push("PostDiary");
+	const handleCreateDiary = () => {
+		navigation.push("CreateDiary", {
+			dateStr: `${currentYear}.${currentMonth}.${selectedDate}`,
+		});
 	};
 
 	const handleConfirmMonthYear = (year: number, month: number) => {
@@ -83,6 +85,10 @@ const Calendar = () => {
 						const isToday = date === todayDate;
 						const isSelected = date === selectedDate;
 						const hasDiary = date ? datesWithDiary.has(date) : false;
+						const isFutureDate = date
+							? new Date(currentYear, currentMonth - 1, date) >
+								new Date(new Date().setHours(0, 0, 0, 0))
+							: false;
 
 						return (
 							<DateCell
@@ -91,6 +97,7 @@ const Calendar = () => {
 								isToday={isToday}
 								isSelected={isSelected}
 								hasDiary={hasDiary}
+								disabled={isFutureDate}
 								onPress={() => date && setSelectedDate(date)}
 							/>
 						);
@@ -100,7 +107,7 @@ const Calendar = () => {
 
 			<View style={styles.previewContainer}>
 				{selectedDiary && <DiaryPreview {...selectedDiary} />}
-				<Pressable onPress={handlePostDiary} style={styles.postButton} />
+				<Pressable onPress={handleCreateDiary} style={styles.postButton} />
 			</View>
 		</View>
 	);

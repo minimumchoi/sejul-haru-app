@@ -12,7 +12,9 @@ export type RootStackParamList = {
 	Home: undefined;
 	SignIn: undefined;
 	SignUp: undefined;
-	PostDiary: undefined;
+	CreateDiary: {
+		dateStr: string;
+	};
 	Timeline: undefined;
 };
 
@@ -53,7 +55,14 @@ const RootStack = () => {
 				component={SignUpScreen}
 				options={{ headerShown: false }}
 			/>
-			<Stack.Screen name="PostDiary" component={CreateDiaryScreen} />
+			<Stack.Screen
+				name="CreateDiary"
+				component={CreateDiaryScreen}
+				options={({ route }) => ({
+					headerTitleAlign: "center",
+					title: route.params.dateStr,
+				})}
+			/>
 			<Stack.Screen
 				name="Timeline"
 				component={TimelineScreen}
