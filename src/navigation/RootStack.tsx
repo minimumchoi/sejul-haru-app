@@ -6,6 +6,7 @@ import SignUpScreen from "../domain/auth/screens/SignUpScreen";
 import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
 import HomeScreen from "../domain/diary/screens/HomeScreen";
 import TimelineScreen from "../domain/diary/screens/TimelineScreen";
+import DiaryScreen from "../domain/diary/screens/DiaryScreen";
 
 export type RootStackParamList = {
 	AuthCheck: undefined;
@@ -16,6 +17,13 @@ export type RootStackParamList = {
 		dateStr: string;
 	};
 	Timeline: undefined;
+	Diary: {
+		dateStr: string;
+		id: number;
+		title: string;
+		content: string;
+		date: number;
+	};
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -69,6 +77,14 @@ const RootStack = () => {
 				options={{
 					headerTitleAlign: "center",
 				}}
+			/>
+			<Stack.Screen
+				name="Diary"
+				component={DiaryScreen}
+				options={({ route }) => ({
+					headerTitleAlign: "center",
+					title: route.params.dateStr,
+				})}
 			/>
 		</Stack.Navigator>
 	);
