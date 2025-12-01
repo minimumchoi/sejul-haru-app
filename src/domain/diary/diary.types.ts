@@ -1,5 +1,5 @@
 export type Diary = {
-	_id: number;
+	id: number;
 	user: string;
 	title: string;
 	content: string;
