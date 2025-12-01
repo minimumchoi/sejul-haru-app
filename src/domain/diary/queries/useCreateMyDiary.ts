@@ -2,12 +2,12 @@ import { useMutation } from "@tanstack/react-query";
 import type { MutationHookOptions } from "../../../common/types/queries";
 import {
 	createMyDiary,
-	type createDiaryRequest,
-	type createDiaryResponse,
+	type CreateDiaryRequest,
+	type CreateDiaryResponse,
 } from "../diary.apis";
 
 const useCreateMyDiary = (
-	options?: MutationHookOptions<createDiaryResponse, Error, createDiaryRequest>,
+	options?: MutationHookOptions<CreateDiaryResponse, Error, CreateDiaryRequest>,
 ) => {
 	return useMutation({
 		...options,
