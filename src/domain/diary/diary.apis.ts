@@ -42,7 +42,7 @@ export type UpdateDiaryRequest = {
 };
 
 export type UpdateDiaryVariables = {
-	id: string;
+	id: number;
 	data: UpdateDiaryRequest;
 };
 
