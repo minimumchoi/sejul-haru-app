@@ -1,9 +1,11 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { Pressable, Text } from "react-native";
 import AuthCheckScreen from "../domain/auth/screens/AuthCheckScreen";
 import SignInScreen from "../domain/auth/screens/SignInScreen";
 import SignUpScreen from "../domain/auth/screens/SignUpScreen";
 import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
 import HomeScreen from "../domain/diary/screens/HomeScreen";
+import TimelineScreen from "../domain/diary/screens/TimelineScreen";
 
 export type RootStackParamList = {
 	AuthCheck: undefined;
@@ -13,6 +15,7 @@ export type RootStackParamList = {
 	CreateDiary: {
 		dateStr: string;
 	};
+	Timeline: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -37,7 +40,14 @@ const RootStack = () => {
 			<Stack.Screen
 				name="Home"
 				component={HomeScreen}
-				options={{ headerBackVisible: false }}
+				options={({ navigation }) => ({
+					headerBackVisible: false,
+					headerRight: () => (
+						<Pressable onPress={() => navigation.push("Timeline")}>
+							<Text>타임라인</Text>
+						</Pressable>
+					),
+				})}
 			/>
 			<Stack.Screen name="SignIn" component={SignInScreen} />
 			<Stack.Screen
@@ -52,6 +62,13 @@ const RootStack = () => {
 					headerTitleAlign: "center",
 					title: route.params.dateStr,
 				})}
+			/>
+			<Stack.Screen
+				name="Timeline"
+				component={TimelineScreen}
+				options={{
+					headerTitleAlign: "center",
+				}}
 			/>
 		</Stack.Navigator>
 	);
