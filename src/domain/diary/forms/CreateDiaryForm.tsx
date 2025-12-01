@@ -2,8 +2,8 @@ import { Controller, useFormContext } from "react-hook-form";
 import { StyleSheet, TextInput } from "react-native";
 import { z } from "zod";
 
-const DiaryForm = () => {
-	const { control } = useFormContext<DiaryFormData>();
+const CreateDiaryForm = () => {
+	const { control } = useFormContext<CreateDiaryFormData>();
 
 	return (
 		<>
@@ -38,14 +38,14 @@ const DiaryForm = () => {
 	);
 };
 
-DiaryForm.schema = z.object({
+CreateDiaryForm.schema = z.object({
 	title: z.string().min(1, { message: "제목을 입력해주세요" }),
 	content: z.string().min(1, { message: "내용을 입력해주세요" }),
 });
 
-export type DiaryFormData = z.infer<typeof DiaryForm.schema>;
+export type CreateDiaryFormData = z.infer<typeof CreateDiaryForm.schema>;
 
-DiaryForm.defaultValues = {
+CreateDiaryForm.defaultValues = {
 	title: "",
 	content: "",
 };
@@ -62,4 +62,4 @@ const styles = StyleSheet.create({
 	},
 });
 
-export default DiaryForm;
+export default CreateDiaryForm;
