@@ -19,7 +19,7 @@ export const createMyDiary = async (
 
 export type GetDiaryResponse = Diary;
 
-export const getMyDiary = async (id: string): Promise<GetDiaryResponse> => {
+export const getMyDiary = async (id: number): Promise<GetDiaryResponse> => {
 	const response = await apiClient.get(`/diary/${id}`);
 
 	return response.data;
@@ -33,22 +33,33 @@ export const getMyDiaries = async (): Promise<GetDiariesResponse> => {
 	return response.data;
 };
 
+export type UpdateDiaryResponse = Diary;
+
 export type UpdateDiaryRequest = {
 	title: string;
 	content: string;
 	date: number;
 };
 
+export type UpdateDiaryVariables = {
+	id: string;
+	data: UpdateDiaryRequest;
+};
+
 export const updateMyDiary = async (
-	id: string,
-	params: UpdateDiaryRequest,
-): Promise<GetDiaryResponse> => {
-	const response = await apiClient.put(`/diary/${id}`, params);
+	params: UpdateDiaryVariables,
+): Promise<UpdateDiaryResponse> => {
+	const { id, data } = params;
+	const response = await apiClient.put(`/diary/${id}`, data);
 
 	return response.data;
 };
 
-export const deleteMyDiary = async (id: string): Promise<GetDiaryResponse> => {
+export type DeleteDiaryResponse = Diary;
+
+export const deleteMyDiary = async (
+	id: number,
+): Promise<DeleteDiaryResponse> => {
 	const response = await apiClient.delete(`/diary/${id}`);
 
 	return response.data;
