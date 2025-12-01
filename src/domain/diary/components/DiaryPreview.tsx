@@ -14,6 +14,7 @@ const DiaryPreview = ({ date, title, content, id }: Diary) => {
 			content,
 			date,
 			id,
+			dateStr: formattedDate,
 		});
 	};
 
