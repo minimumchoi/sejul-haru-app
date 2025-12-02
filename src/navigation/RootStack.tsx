@@ -6,7 +6,7 @@ import SignUpScreen from "../domain/auth/screens/SignUpScreen";
 import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
 import HomeScreen from "../domain/diary/screens/HomeScreen";
 import TimelineScreen from "../domain/diary/screens/TimelineScreen";
-import DiaryScreen from "../domain/diary/screens/DiaryScreen";
+import DiaryDetailScreen from "../domain/diary/screens/DiaryDetailScreen";
 
 export type RootStackParamList = {
 	AuthCheck: undefined;
@@ -80,7 +80,7 @@ const RootStack = () => {
 			/>
 			<Stack.Screen
 				name="Diary"
-				component={DiaryScreen}
+				component={DiaryDetailScreen}
 				options={({ route }) => ({
 					headerTitleAlign: "center",
 					title: route.params.dateStr,

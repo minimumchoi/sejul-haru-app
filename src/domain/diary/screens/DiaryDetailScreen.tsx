@@ -11,9 +11,13 @@ import DiaryForm, { type DiaryFormData } from "../forms/DiaryForm";
 import useDeleteMyDiary from "../queries/useDeleteMyDiary";
 import useUpdateMyDiary from "../queries/useUpdateMyDiary";
 
-type DiaryScreenRouteProp = RouteProp<RootStackParamList, "Diary">;
+type DiaryDetailScreenRouteProp = RouteProp<RootStackParamList, "Diary">;
 
-const DiaryScreen = ({ route }: { route: DiaryScreenRouteProp }) => {
+const DiaryDetailScreen = ({
+	route,
+}: {
+	route: DiaryDetailScreenRouteProp;
+}) => {
 	const { id, title, content, date } = route.params;
 	const [isEditMode, setIsEditMode] = useState(false);
 
@@ -92,6 +96,10 @@ const DiaryScreen = ({ route }: { route: DiaryScreenRouteProp }) => {
 		);
 	}, [_deleteMyDiary, id]);
 
+	const handleChangeEditMode = () => {
+		setIsEditMode(true);
+	};
+
 	useLayoutEffect(() => {
 		navigation.setOptions({
 			headerRight: () => (
@@ -122,10 +130,6 @@ const DiaryScreen = ({ route }: { route: DiaryScreenRouteProp }) => {
 		isUpdatePending,
 	]);
 
-	const handleChangeEditMode = () => {
-		setIsEditMode(true);
-	};
-
 	return (
 		<FormProvider {...methods}>
 			<DiaryForm
@@ -136,4 +140,4 @@ const DiaryScreen = ({ route }: { route: DiaryScreenRouteProp }) => {
 	);
 };
 
-export default DiaryScreen;
+export default DiaryDetailScreen;
