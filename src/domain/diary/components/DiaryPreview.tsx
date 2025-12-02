@@ -8,7 +8,7 @@ const DiaryPreview = ({ date, title, content, id }: Diary) => {
 
 	const navigation = useAppNavigation();
 
-	const handleNavigate = () => {
+	const handlePressDiaryPreview = () => {
 		navigation.push("Diary", {
 			title,
 			content,
@@ -22,7 +22,7 @@ const DiaryPreview = ({ date, title, content, id }: Diary) => {
 		<Pressable
 			style={styles.container}
 			onPress={() => {
-				handleNavigate();
+				handlePressDiaryPreview();
 			}}
 		>
 			<View style={styles.header}>
