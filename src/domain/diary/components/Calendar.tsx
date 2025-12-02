@@ -49,6 +49,16 @@ const Calendar = () => {
 	}
 
 	const handleCreateDiary = () => {
+		if (selectedDiary) {
+			navigation.push("Diary", {
+				dateStr: `${currentYear}.${currentMonth}.${selectedDate}`,
+				id: selectedDiary.id,
+				title: selectedDiary.title,
+				content: selectedDiary.content,
+				date: selectedDiary.date,
+			});
+			return;
+		}
 		navigation.push("CreateDiary", {
 			dateStr: `${currentYear}.${currentMonth}.${selectedDate}`,
 		});

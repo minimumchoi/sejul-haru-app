@@ -7,9 +7,7 @@ import { Pressable, Text } from "react-native";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import type { RootStackParamList } from "../../../navigation/RootStack";
-import CreateDiaryForm, {
-	type CreateDiaryFormData,
-} from "../forms/CreateDiaryForm";
+import DiaryForm, { type DiaryFormData } from "../forms/DiaryForm";
 import useCreateMyDiary from "../queries/useCreateMyDiary";
 
 type CreateDiaryScreenRouteProp = RouteProp<RootStackParamList, "CreateDiary">;
@@ -26,9 +24,9 @@ const CreateDiaryScreen = ({
 		return timestamp;
 	}, [route.params.dateStr]);
 
-	const methods = useForm<CreateDiaryFormData>({
-		resolver: zodResolver(CreateDiaryForm.schema),
-		defaultValues: CreateDiaryForm.defaultValues,
+	const methods = useForm<DiaryFormData>({
+		resolver: zodResolver(DiaryForm.schema),
+		defaultValues: DiaryForm.defaultValues,
 		mode: "onSubmit",
 	});
 
@@ -51,7 +49,7 @@ const CreateDiaryScreen = ({
 	});
 
 	const onSubmit = useCallback(
-		(data: CreateDiaryFormData) => {
+		(data: DiaryFormData) => {
 			_createMyDiary({
 				...data,
 				date: formattedDate,
@@ -60,7 +58,7 @@ const CreateDiaryScreen = ({
 		[_createMyDiary, formattedDate],
 	);
 
-	const onError = useCallback((errors: FieldErrors<CreateDiaryFormData>) => {
+	const onError = useCallback((errors: FieldErrors<DiaryFormData>) => {
 		if (errors.title?.message) {
 			showToast(errors.title.message, "error");
 		} else if (errors.content?.message) {
@@ -83,7 +81,7 @@ const CreateDiaryScreen = ({
 
 	return (
 		<FormProvider {...methods}>
-			<CreateDiaryForm />
+			<DiaryForm isEditMode={true} />
 		</FormProvider>
 	);
 };
