@@ -1,102 +1,45 @@
-import { useState } from "react";
-import {
-	ActivityIndicator,
-	Pressable,
-	StyleSheet,
-	Text,
-	View,
-} from "react-native";
-import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
-import { showToast } from "../../../common/libs/toast";
-import { useCalendar } from "../hooks/useCalendar";
-import useGetMyDiaries from "../queries/useGetMyDiaries";
+import { useMemo } from "react";
+import { StyleSheet, View } from "react-native";
+import { calendarStore } from "../stores/calendarStore";
+import { calendarWeekRows } from "../utils/calendarWeekRows";
 import DateCell from "./DateCell";
-import DiaryPreview from "./DiaryPreview";
-import SetMonthYearModal from "./SetMonthYearModal";
 
-const Calendar = () => {
-	const navigation = useAppNavigation();
+type CalendarProps = {
+	datesWithDiary?: Set<number>;
+	month: number;
+	year: number;
+};
 
-	const [isMonthYearModalOpen, setIsMonthYearModalOpen] =
-		useState<boolean>(false);
+const Calendar = ({ datesWithDiary, month, year }: CalendarProps) => {
+	const selectedDate = calendarStore((state) => state.selectedDate);
+	const currentYear = calendarStore((state) => state.currentYear);
+	const currentMonth = calendarStore((state) => state.currentMonth);
+	const setSelectedDate = calendarStore((state) => state.setSelectedDate);
 
-	const { data, error, isLoading } = useGetMyDiaries();
+	const today = useMemo(() => new Date(), []);
 
-	const {
-		currentYear,
-		currentMonth,
-		selectedDate,
-		setCurrentYear,
-		setCurrentMonth,
-		setSelectedDate,
-		calendarWeekRows,
-		datesWithDiary,
-		todayDate,
-		selectedDiary,
-	} = useCalendar(data);
+	const weekRows = useMemo(() => calendarWeekRows(year, month), [year, month]);
 
-	if (isLoading) {
-		return (
-			<View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-				<ActivityIndicator size="large" />
-			</View>
-		);
-	}
+	const isCurrentCalendar = year === currentYear && month === currentMonth;
 
-	if (error) {
-		showToast("일기를 불러오지 못했습니다.", "error");
-		return null;
-	}
-
-	const handleCreateDiary = () => {
-		if (selectedDiary) {
-			navigation.push("Diary", {
-				dateStr: `${currentYear}.${currentMonth}.${selectedDate}`,
-				id: selectedDiary.id,
-				title: selectedDiary.title,
-				content: selectedDiary.content,
-				date: selectedDiary.date,
-			});
-			return;
-		}
-		navigation.push("CreateDiary", {
-			dateStr: `${currentYear}.${currentMonth}.${selectedDate}`,
-		});
-	};
-
-	const handleConfirmMonthYear = (year: number, month: number) => {
-		setCurrentYear(year);
-		setCurrentMonth(month);
-	};
+	const isTodayInCurrentMonth =
+		currentMonth === today.getMonth() + 1 &&
+		currentYear === today.getFullYear();
 
 	return (
-		<View style={styles.container}>
-			<View style={styles.header}>
-				<Text style={styles.monthTitle}>
-					{currentYear}년 {currentMonth}월
-				</Text>
-				<Pressable
-					onPress={() => {
-						setIsMonthYearModalOpen(true);
-					}}
-					style={styles.changeMonthYear}
-				/>
-			</View>
-			<SetMonthYearModal
-				currentYear={currentYear}
-				isVisible={isMonthYearModalOpen}
-				onConfirm={handleConfirmMonthYear}
-				onClose={() => setIsMonthYearModalOpen(false)}
-			/>
-
-			{calendarWeekRows.map((week, weekIndex) => (
+		<View>
+			{weekRows.map((week, weekIndex) => (
 				<View key={weekIndex} style={styles.weekRow}>
 					{week.map((date, dayIndex) => {
-						const isToday = date === todayDate;
-						const isSelected = date === selectedDate;
-						const hasDiary = date ? datesWithDiary.has(date) : false;
+						const isToday =
+							isCurrentCalendar &&
+							isTodayInCurrentMonth &&
+							date === today.getDate();
+						const isSelected = isCurrentCalendar && date === selectedDate;
+						const hasDiary =
+							datesWithDiary && date ? datesWithDiary.has(date) : false;
 						const isFutureDate = date
-							? new Date(currentYear, currentMonth - 1, date) >
+							? new Date(year, month - 1, date) >
 								new Date(new Date().setHours(0, 0, 0, 0))
 							: false;
 
@@ -114,57 +57,15 @@ const Calendar = () => {
 					})}
 				</View>
 			))}
-
-			<View style={styles.previewContainer}>
-				{selectedDiary && <DiaryPreview {...selectedDiary} />}
-				<Pressable onPress={handleCreateDiary} style={styles.postButton} />
-			</View>
 		</View>
 	);
 };
 
 const styles = StyleSheet.create({
-	container: {
-		flex: 1,
-		paddingHorizontal: 40,
-		paddingVertical: 20,
-		alignItems: "center",
-	},
-	header: {
-		flexDirection: "row",
-		alignSelf: "flex-start",
-		alignItems: "center",
-		justifyContent: "center",
-		marginBottom: 20,
-		gap: 10,
-	},
-	monthTitle: {
-		fontSize: 22,
-		fontWeight: "700",
-	},
-	changeMonthYear: {
-		width: 20,
-		height: 20,
-		borderRadius: 50,
-		backgroundColor: "#a2a2a2ff",
-		alignSelf: "center",
-	},
 	weekRow: {
 		flexDirection: "row",
-	},
-	previewContainer: {
-		position: "relative",
-		width: "100%",
-		height: 210,
-	},
-	postButton: {
-		width: 60,
-		height: 60,
-		borderRadius: 50,
-		position: "absolute",
-		bottom: 15,
-		right: 15,
-		backgroundColor: "#a2a2a2ff",
+		height: 65,
+		justifyContent: "center",
 	},
 });
 
