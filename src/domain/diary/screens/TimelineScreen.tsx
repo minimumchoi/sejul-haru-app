@@ -7,6 +7,7 @@ import {
 	Text,
 	View,
 } from "react-native";
+import MiniArrow from "../../../common/assets/arrow-mini.svg";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import DiaryPreview from "../components/DiaryPreview";
@@ -63,8 +64,11 @@ const TimelineScreen = () => {
 		navigation.setOptions({
 			headerTitle: () => (
 				<View style={styles.headerContainer}>
-					<Pressable onPress={() => changeMonth(-1)} style={styles.navButton}>
-						<Text style={styles.navText}>{"<"}</Text>
+					<Pressable
+						onPress={() => changeMonth(-1)}
+						style={[styles.navButton, styles.navLeft]}
+					>
+						<MiniArrow />
 					</Pressable>
 
 					<Text style={styles.monthText}>
@@ -72,7 +76,7 @@ const TimelineScreen = () => {
 					</Text>
 
 					<Pressable onPress={() => changeMonth(1)} style={styles.navButton}>
-						<Text style={styles.navText}>{">"}</Text>
+						<MiniArrow />
 					</Pressable>
 				</View>
 			),
@@ -124,9 +128,8 @@ const styles = StyleSheet.create({
 	navButton: {
 		padding: 8,
 	},
-	navText: {
-		fontSize: 20,
-		fontWeight: "600",
+	navLeft: {
+		transform: [{ rotate: "180deg" }],
 	},
 	monthText: {
 		fontSize: 20,
