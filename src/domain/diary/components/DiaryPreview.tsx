@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import type { Diary } from "../diary.types";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
+import type { Diary } from "../diary.types";
 
 const DiaryPreview = ({ date, title, content, id }: Diary) => {
 	const diaryDate = new Date(date);
@@ -29,20 +29,20 @@ const DiaryPreview = ({ date, title, content, id }: Diary) => {
 				<Text style={styles.titleText}>{title}</Text>
 				<Text style={styles.dateText}> {formattedDate}</Text>
 			</View>
-			<Text style={styles.contentText}>{content}</Text>
+			<Text style={styles.contentText} numberOfLines={4} ellipsizeMode="tail">
+				{content.replace(/\n/g, " ")}
+			</Text>
 		</Pressable>
 	);
 };
 
 const styles = StyleSheet.create({
 	container: {
-		width: "100%",
-		height: "100%",
+		flex: 1,
 		backgroundColor: "#D9D9D9",
 		borderRadius: 10,
-		paddingVertical: 20,
-		paddingHorizontal: 20,
-		gap: 10,
+		padding: 20,
+		gap: 20,
 	},
 	header: {
 		flexDirection: "row",
@@ -51,6 +51,7 @@ const styles = StyleSheet.create({
 	},
 	titleText: {
 		fontSize: 17,
+		fontWeight: 700,
 	},
 	dateText: {
 		fontSize: 12,
@@ -58,6 +59,7 @@ const styles = StyleSheet.create({
 	contentText: {
 		fontSize: 14,
 		lineHeight: 23,
+		overflow: "hidden",
 	},
 });
 export default DiaryPreview;
