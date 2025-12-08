@@ -1,32 +1,30 @@
 import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { calendarStore } from "../stores/calendarStore";
 
 type SetMonthYearModalProps = {
 	isVisible: boolean;
 	currentYear: number;
-	onConfirm: (year: number, month: number) => void;
 	onClose: () => void;
 };
 
 const SetMonthYearModal = ({
 	isVisible,
 	currentYear,
-	onConfirm,
 	onClose,
 }: SetMonthYearModalProps) => {
 	const [selectedYear, setSelectedYear] = useState<number>(currentYear);
 
+	const setYearMonth = calendarStore((state) => state.setYearMonth);
+
 	const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
-	const realCurrentYear = new Date().getFullYear();
 
 	const handleChangeYear = (diff: number) => {
-		setSelectedYear((prev) =>
-			prev + diff > realCurrentYear ? prev : prev + diff,
-		);
+		setSelectedYear((prev) => (prev + diff > currentYear ? prev : prev + diff));
 	};
 
 	const handleSelectMonth = (month: number) => {
-		onConfirm(selectedYear, month);
+		setYearMonth(selectedYear, month);
 		onClose();
 	};
 
@@ -56,7 +54,7 @@ const SetMonthYearModal = ({
 					<View style={styles.monthContainer}>
 						{MONTHS.map((month) => {
 							const disabled =
-								selectedYear === realCurrentYear &&
+								selectedYear === currentYear &&
 								month > new Date().getMonth() + 1;
 							return (
 								<Pressable
