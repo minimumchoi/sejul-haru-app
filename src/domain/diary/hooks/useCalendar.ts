@@ -3,9 +3,7 @@ import type { GetDiariesResponse } from "../diary.apis";
 import { calendarStore } from "../stores/calendarStore";
 
 export const useCalendar = (diaries: GetDiariesResponse | undefined) => {
-	const currentYear = calendarStore((state) => state.currentYear);
-	const currentMonth = calendarStore((state) => state.currentMonth);
-	const selectedDate = calendarStore((state) => state.selectedDate);
+	const { currentYear, currentMonth, selectedDate } = calendarStore();
 
 	const datesWithDiary = useMemo(() => {
 		return new Set(
