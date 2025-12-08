@@ -56,7 +56,7 @@ const HomeScreen = () => {
 		];
 	}, [currentYear, currentMonth, getNext, getPrev]);
 
-	const onMomentumScrollEnd = (
+	const handleMomentumScrollEnd = (
 		event: NativeSyntheticEvent<NativeScrollEvent>,
 	) => {
 		const index = Math.round(event.nativeEvent.contentOffset.x / SCREEN_WIDTH);
@@ -130,7 +130,7 @@ const HomeScreen = () => {
 					horizontal
 					pagingEnabled
 					showsHorizontalScrollIndicator={false}
-					onMomentumScrollEnd={onMomentumScrollEnd}
+					onMomentumScrollEnd={handleMomentumScrollEnd}
 					initialScrollIndex={1}
 					getItemLayout={(_, index) => ({
 						length: SCREEN_WIDTH,
