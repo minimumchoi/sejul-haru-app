@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
 	},
 	container: {
 		fontSize: 16,
-		height: 130,
+		height: 500,
 		textAlignVertical: "top",
 	},
 });
