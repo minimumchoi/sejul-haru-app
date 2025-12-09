@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useLayoutEffect, useMemo } from "react";
 import { type FieldErrors, FormProvider, useForm } from "react-hook-form";
 import { Pressable } from "react-native";
-import Save from "../../../common/assets/check.svg";
+import Icon from "../../../common/components/Icon";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import type { RootStackParamList } from "../../../navigation/RootStack";
@@ -74,7 +74,7 @@ const CreateDiaryScreen = ({
 					onPress={handleSubmit(onSubmit, onError)}
 					disabled={isPending}
 				>
-					<Save width={30} height={30} />
+					<Icon size={30} name="check" />
 				</Pressable>
 			),
 		});

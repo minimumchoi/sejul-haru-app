@@ -7,7 +7,7 @@ import {
 	Text,
 	View,
 } from "react-native";
-import MiniArrow from "../../../common/assets/arrow-mini.svg";
+import Icon from "../../../common/components/Icon";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import DiaryPreview from "../components/DiaryPreview";
@@ -68,7 +68,7 @@ const TimelineScreen = () => {
 						onPress={() => changeMonth(-1)}
 						style={[styles.navButton, styles.navLeft]}
 					>
-						<MiniArrow />
+						<Icon name="filledArrow" />
 					</Pressable>
 
 					<Text style={styles.monthText}>
@@ -76,7 +76,7 @@ const TimelineScreen = () => {
 					</Text>
 
 					<Pressable onPress={() => changeMonth(1)} style={styles.navButton}>
-						<MiniArrow />
+						<Icon name="filledArrow" />
 					</Pressable>
 				</View>
 			),
@@ -134,6 +134,8 @@ const styles = StyleSheet.create({
 	monthText: {
 		fontSize: 20,
 		fontWeight: "600",
+		width: 120,
+		textAlign: "center",
 	},
 	emptyText: {
 		paddingTop: 20,

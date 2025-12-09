@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Pressable } from "react-native";
-import Menu from "../common/assets/menu.svg";
+
 import AuthCheckScreen from "../domain/auth/screens/AuthCheckScreen";
 import SignInScreen from "../domain/auth/screens/SignInScreen";
 import SignUpScreen from "../domain/auth/screens/SignUpScreen";
@@ -8,6 +8,7 @@ import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
 import DiaryDetailScreen from "../domain/diary/screens/DiaryDetailScreen";
 import HomeScreen from "../domain/diary/screens/HomeScreen";
 import TimelineScreen from "../domain/diary/screens/TimelineScreen";
+import Icon from "../common/components/Icon";
 
 export type RootStackParamList = {
 	AuthCheck: undefined;
@@ -59,7 +60,7 @@ const RootStack = () => {
 								height: 30,
 							}}
 						>
-							<Menu width={30} height={30} />
+							<Icon name="menu" size={30} />
 						</Pressable>
 					),
 				})}

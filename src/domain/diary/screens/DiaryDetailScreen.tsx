@@ -4,8 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useLayoutEffect, useState } from "react";
 import { type FieldErrors, FormProvider, useForm } from "react-hook-form";
 import { Alert, Pressable, StyleSheet } from "react-native";
-import Save from "../../../common/assets/check.svg";
-import Delete from "../../../common/assets/delete.svg";
+import Icon from "../../../common/components/Icon";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import type { RootStackParamList } from "../../../navigation/RootStack";
@@ -112,7 +111,7 @@ const DiaryDetailScreen = ({
 							disabled={isUpdatePending}
 							style={styles.headerButton}
 						>
-							<Save width={25} height={25} />
+							<Icon size={25} name="check" />
 						</Pressable>
 					) : (
 						<Pressable
@@ -120,7 +119,7 @@ const DiaryDetailScreen = ({
 							disabled={isDeletePending}
 							style={styles.headerButton}
 						>
-							<Delete width={37} height={37} />
+							<Icon name="delete" size={37} />
 						</Pressable>
 					)}
 				</>

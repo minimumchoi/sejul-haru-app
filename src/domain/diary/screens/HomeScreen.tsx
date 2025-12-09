@@ -9,8 +9,7 @@ import {
 	Text,
 	View,
 } from "react-native";
-import Arrow from "../../../common/assets/arrow.svg";
-import Create from "../../../common/assets/create.svg";
+import Icon from "../../../common/components/Icon";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import Calendar from "../components/Calendar";
@@ -105,7 +104,7 @@ const HomeScreen = () => {
 					onPress={() => setIsMonthYearModalOpen(true)}
 					style={styles.changeMonthYear}
 				>
-					<Arrow width={24} height={24} />
+					<Icon name="arrow" size={24} />
 				</Pressable>
 			</View>
 
@@ -147,7 +146,7 @@ const HomeScreen = () => {
 			<View style={styles.previewContainer}>
 				{selectedDateDiary && <DiaryPreview {...selectedDateDiary} />}
 				<Pressable onPress={handleCreateDiary} style={styles.postButton}>
-					<Create width={35} height={35} fill="#ffffff" />
+					<Icon name="create" size={35} color="#ffffff" />
 				</Pressable>
 			</View>
 		</View>
