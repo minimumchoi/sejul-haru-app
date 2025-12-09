@@ -1,11 +1,11 @@
 import { useEffect } from "react";
-import { ActivityIndicator, View } from "react-native";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import apiClient from "../../../common/libs/apiClient";
 import { showToast } from "../../../common/libs/toast";
 import { clearToken, getToken } from "../../../common/libs/token";
 import useGetMyUserData from "../../user/queries/useGetMyUserData";
 import { useUserStore } from "../../user/stores/userStore";
+import SplashScreen from "./SplashScreen";
 
 const AuthCheckScreen = () => {
 	const navigation = useAppNavigation();
@@ -53,11 +53,7 @@ const AuthCheckScreen = () => {
 		checkAuth();
 	}, [navigation, getMyUserData, setUser]);
 
-	return (
-		<View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-			<ActivityIndicator size="large" />
-		</View>
-	);
+	return <SplashScreen />;
 };
 
 export default AuthCheckScreen;
