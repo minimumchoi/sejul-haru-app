@@ -203,7 +203,6 @@ const styles = StyleSheet.create({
 		justifyContent: "center",
 		alignItems: "center",
 	},
-	create: { color: "#ffffff" },
 });
 
 export default HomeScreen;
