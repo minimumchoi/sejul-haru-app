@@ -9,6 +9,7 @@ import {
 	Text,
 	View,
 } from "react-native";
+import Icon from "../../../common/components/Icon";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import Calendar from "../components/Calendar";
@@ -102,7 +103,9 @@ const HomeScreen = () => {
 				<Pressable
 					onPress={() => setIsMonthYearModalOpen(true)}
 					style={styles.changeMonthYear}
-				/>
+				>
+					<Icon name="arrow" size={24} />
+				</Pressable>
 			</View>
 
 			<SetMonthYearModal
@@ -142,7 +145,9 @@ const HomeScreen = () => {
 
 			<View style={styles.previewContainer}>
 				{selectedDateDiary && <DiaryPreview {...selectedDateDiary} />}
-				<Pressable onPress={handleCreateDiary} style={styles.postButton} />
+				<Pressable onPress={handleCreateDiary} style={styles.postButton}>
+					<Icon name="create" size={35} color="#ffffff" />
+				</Pressable>
 			</View>
 		</View>
 	);
@@ -151,14 +156,14 @@ const HomeScreen = () => {
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-		paddingTop: 40,
+		paddingTop: 10,
 		backgroundColor: "#fff",
 	},
 	header: {
 		flexDirection: "row",
 		marginBottom: 20,
-		alignItems: "baseline",
-		gap: 10,
+		alignItems: "center",
+		gap: 6,
 		paddingHorizontal: 30,
 	},
 	monthTitle: {
@@ -166,11 +171,13 @@ const styles = StyleSheet.create({
 		fontWeight: "700",
 	},
 	changeMonthYear: {
-		width: 20,
-		height: 20,
-		borderRadius: 50,
-		backgroundColor: "#aaa",
+		width: 30,
+		height: 30,
+		transform: [{ rotate: "270deg" }],
+		justifyContent: "center",
+		alignItems: "center",
 	},
+
 	carouselContainer: {
 		height: 400,
 		overflow: "hidden",
@@ -182,7 +189,7 @@ const styles = StyleSheet.create({
 	previewContainer: {
 		position: "relative",
 		width: "100%",
-		height: 210,
+		height: 230,
 		paddingHorizontal: 30,
 	},
 	postButton: {
@@ -193,6 +200,8 @@ const styles = StyleSheet.create({
 		bottom: 10,
 		right: 40,
 		backgroundColor: "#a2a2a2ff",
+		justifyContent: "center",
+		alignItems: "center",
 	},
 });
 

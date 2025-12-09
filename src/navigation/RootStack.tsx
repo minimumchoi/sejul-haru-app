@@ -1,12 +1,14 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { Pressable, Text } from "react-native";
+import { Pressable } from "react-native";
+
 import AuthCheckScreen from "../domain/auth/screens/AuthCheckScreen";
 import SignInScreen from "../domain/auth/screens/SignInScreen";
 import SignUpScreen from "../domain/auth/screens/SignUpScreen";
 import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
+import DiaryDetailScreen from "../domain/diary/screens/DiaryDetailScreen";
 import HomeScreen from "../domain/diary/screens/HomeScreen";
 import TimelineScreen from "../domain/diary/screens/TimelineScreen";
-import DiaryDetailScreen from "../domain/diary/screens/DiaryDetailScreen";
+import Icon from "../common/components/Icon";
 
 export type RootStackParamList = {
 	AuthCheck: undefined;
@@ -51,8 +53,14 @@ const RootStack = () => {
 				options={({ navigation }) => ({
 					headerBackVisible: false,
 					headerRight: () => (
-						<Pressable onPress={() => navigation.push("Timeline")}>
-							<Text>타임라인</Text>
+						<Pressable
+							onPress={() => navigation.push("Timeline")}
+							style={{
+								width: 30,
+								height: 30,
+							}}
+						>
+							<Icon name="menu" size={30} />
 						</Pressable>
 					),
 				})}

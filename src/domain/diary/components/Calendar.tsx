@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import { calendarStore } from "../stores/calendarStore";
-import { calendarWeekRows } from "../utils/calendarWeekRows";
+import { calendarWeekRows } from "../utils/calendar";
 import DateCell from "./DateCell";
 
 type CalendarProps = {

@@ -3,7 +3,8 @@ import type { RouteProp } from "@react-navigation/native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useLayoutEffect, useMemo } from "react";
 import { type FieldErrors, FormProvider, useForm } from "react-hook-form";
-import { Pressable, Text } from "react-native";
+import { Pressable } from "react-native";
+import Icon from "../../../common/components/Icon";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import type { RootStackParamList } from "../../../navigation/RootStack";
@@ -73,7 +74,7 @@ const CreateDiaryScreen = ({
 					onPress={handleSubmit(onSubmit, onError)}
 					disabled={isPending}
 				>
-					<Text>저장</Text>
+					<Icon size={30} name="check" />
 				</Pressable>
 			),
 		});

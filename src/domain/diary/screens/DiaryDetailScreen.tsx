@@ -3,7 +3,8 @@ import type { RouteProp } from "@react-navigation/native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useLayoutEffect, useState } from "react";
 import { type FieldErrors, FormProvider, useForm } from "react-hook-form";
-import { Alert, Pressable, Text } from "react-native";
+import { Alert, Pressable, StyleSheet } from "react-native";
+import Icon from "../../../common/components/Icon";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
 import type { RootStackParamList } from "../../../navigation/RootStack";
@@ -108,12 +109,17 @@ const DiaryDetailScreen = ({
 						<Pressable
 							onPress={handleSubmit(onSubmit, onError)}
 							disabled={isUpdatePending}
+							style={styles.headerButton}
 						>
-							<Text>저장</Text>
+							<Icon size={25} name="check" />
 						</Pressable>
 					) : (
-						<Pressable onPress={handleDelete} disabled={isDeletePending}>
-							<Text>삭제</Text>
+						<Pressable
+							onPress={handleDelete}
+							disabled={isDeletePending}
+							style={styles.headerButton}
+						>
+							<Icon name="delete" size={37} />
 						</Pressable>
 					)}
 				</>
@@ -139,5 +145,14 @@ const DiaryDetailScreen = ({
 		</FormProvider>
 	);
 };
+
+const styles = StyleSheet.create({
+	headerButton: {
+		width: 35,
+		height: 35,
+		justifyContent: "center",
+		alignItems: "center",
+	},
+});
 
 export default DiaryDetailScreen;

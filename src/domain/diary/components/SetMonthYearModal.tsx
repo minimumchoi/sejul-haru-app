@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import Icon from "../../../common/components/Icon";
 import { calendarStore } from "../stores/calendarStore";
 
 type SetMonthYearModalProps = {
@@ -20,7 +21,9 @@ const SetMonthYearModal = ({
 	const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 	const handleChangeYear = (diff: number) => {
-		setSelectedYear((prev) => (prev + diff > currentYear ? prev : prev + diff));
+		const todayYear = new Date().getFullYear();
+
+		setSelectedYear((prev) => (prev + diff > todayYear ? prev : prev + diff));
 	};
 
 	const handleSelectMonth = (month: number) => {
@@ -41,14 +44,18 @@ const SetMonthYearModal = ({
 				<View style={styles.modalView}>
 					<View style={styles.header}>
 						<Pressable
-							style={styles.changeYearButton}
+							style={[styles.changeYearButton, styles.changeYearButtonLeft]}
 							onPress={() => handleChangeYear(-1)}
-						/>
+						>
+							<Icon name="filledArrow" color="#ffffff" size={30} />
+						</Pressable>
 						<Text style={styles.yearText}>{selectedYear}년</Text>
 						<Pressable
 							style={styles.changeYearButton}
 							onPress={() => handleChangeYear(1)}
-						/>
+						>
+							<Icon name="filledArrow" color="#ffffff" size={30} />
+						</Pressable>
 					</View>
 
 					<View style={styles.monthContainer}>
@@ -111,11 +118,12 @@ const styles = StyleSheet.create({
 		marginBottom: 15,
 	},
 	changeYearButton: {
-		width: 16,
-		height: 16,
-		borderRadius: 8,
-		backgroundColor: "#ffffff",
+		width: 30,
+		height: 30,
+		justifyContent: "center",
+		alignItems: "center",
 	},
+	changeYearButtonLeft: { transform: [{ rotate: "180deg" }] },
 	yearText: {
 		fontSize: 20,
 		color: "#fff",
