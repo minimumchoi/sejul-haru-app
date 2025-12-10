@@ -1,14 +1,15 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Pressable } from "react-native";
 
+import Icon from "../common/components/Icon";
 import AuthCheckScreen from "../domain/auth/screens/AuthCheckScreen";
+import SettingScreen from "../domain/auth/screens/SettingScreen";
 import SignInScreen from "../domain/auth/screens/SignInScreen";
 import SignUpScreen from "../domain/auth/screens/SignUpScreen";
 import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
 import DiaryDetailScreen from "../domain/diary/screens/DiaryDetailScreen";
 import HomeScreen from "../domain/diary/screens/HomeScreen";
 import TimelineScreen from "../domain/diary/screens/TimelineScreen";
-import Icon from "../common/components/Icon";
 
 export type RootStackParamList = {
 	AuthCheck: undefined;
@@ -26,6 +27,7 @@ export type RootStackParamList = {
 		content: string;
 		date: number;
 	};
+	Setting: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -63,7 +65,27 @@ const RootStack = () => {
 							<Icon name="menu" size={30} />
 						</Pressable>
 					),
+					headerLeft: () => (
+						<Pressable
+							onPress={() => navigation.push("Setting")}
+							style={{
+								width: 30,
+								height: 30,
+							}}
+						>
+							<Icon name="setting" color="#ffffff" size={30} />
+						</Pressable>
+					),
 				})}
+			/>
+			<Stack.Screen
+				name="Setting"
+				component={SettingScreen}
+				options={{
+					headerStyle: {
+						backgroundColor: "#FAFAFA",
+					},
+				}}
 			/>
 			<Stack.Screen name="SignIn" component={SignInScreen} />
 			<Stack.Screen
