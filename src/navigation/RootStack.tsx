@@ -1,15 +1,15 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Pressable } from "react-native";
-
 import Icon from "../common/components/Icon";
 import AuthCheckScreen from "../domain/auth/screens/AuthCheckScreen";
-import SettingScreen from "../domain/auth/screens/SettingScreen";
 import SignInScreen from "../domain/auth/screens/SignInScreen";
 import SignUpScreen from "../domain/auth/screens/SignUpScreen";
 import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
 import DiaryDetailScreen from "../domain/diary/screens/DiaryDetailScreen";
 import HomeScreen from "../domain/diary/screens/HomeScreen";
 import TimelineScreen from "../domain/diary/screens/TimelineScreen";
+import SettingScreen from "../domain/user/screens/SettingScreen";
+import PolicyScreen from "../domain/user/screens/PolicyScreen";
 
 export type RootStackParamList = {
 	AuthCheck: undefined;
@@ -28,6 +28,7 @@ export type RootStackParamList = {
 		date: number;
 	};
 	Setting: undefined;
+	Policy: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -87,6 +88,7 @@ const RootStack = () => {
 					},
 				}}
 			/>
+			<Stack.Screen name="Policy" component={PolicyScreen} />
 			<Stack.Screen name="SignIn" component={SignInScreen} />
 			<Stack.Screen
 				name="SignUp"
