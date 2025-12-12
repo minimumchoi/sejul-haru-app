@@ -20,6 +20,7 @@ const SettingScreen = () => {
 					icon={"profile"}
 					subtitle="프로필 및 개인정보 관리"
 					onPress={handleClickAccount}
+					iconColor="#8ACCDB"
 				>
 					<Text style={styles.titleText}>계정 정보 수정</Text>
 				</SettingItem>
@@ -29,10 +30,11 @@ const SettingScreen = () => {
 					icon={"document"}
 					subtitle="개인정보 처리방침 및 이용약관"
 					onPress={handleClickPolicy}
+					iconColor="#8ACCDB"
 				>
 					<Text style={styles.titleText}>약관 및 정책</Text>
 				</SettingItem>
-				<SettingItem icon={"info"} iconColor="#ffffff" subtitle="버전 1.0.0">
+				<SettingItem icon={"info"} subtitle="버전 1.0.0" iconColor="#8ACCDB">
 					<Text style={styles.titleText}>앱 정보</Text>
 				</SettingItem>
 			</SettingItemWrapper>

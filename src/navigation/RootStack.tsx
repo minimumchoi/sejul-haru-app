@@ -74,7 +74,7 @@ const RootStack = () => {
 								height: 30,
 							}}
 						>
-							<Icon name="setting" color="#ffffff" size={30} />
+							<Icon name="setting" size={30} />
 						</Pressable>
 					),
 				})}
