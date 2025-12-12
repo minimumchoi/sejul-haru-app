@@ -187,9 +187,10 @@ const styles = StyleSheet.create({
 		paddingHorizontal: 30,
 	},
 	previewContainer: {
-		position: "relative",
+		bottom: 20,
+		position: "absolute",
 		width: "100%",
-		height: 230,
+		height: 210,
 		paddingHorizontal: 30,
 	},
 	postButton: {
@@ -199,7 +200,7 @@ const styles = StyleSheet.create({
 		position: "absolute",
 		bottom: 10,
 		right: 40,
-		backgroundColor: "#a2a2a2ff",
+		backgroundColor: "#b3b3b3ff",
 		justifyContent: "center",
 		alignItems: "center",
 	},

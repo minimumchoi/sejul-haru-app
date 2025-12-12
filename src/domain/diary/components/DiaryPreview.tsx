@@ -39,7 +39,7 @@ const DiaryPreview = ({ date, title, content, id }: Diary) => {
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-		backgroundColor: "#D9D9D9",
+		backgroundColor: "#ecececff",
 		borderRadius: 10,
 		padding: 20,
 		gap: 20,
