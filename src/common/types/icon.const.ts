@@ -10,6 +10,7 @@ import ProfileIcon from "../assets/profile.svg";
 import SettingIcon from "../assets/setting.svg";
 import SignOutIcon from "../assets/signOut.svg";
 import TrashIcon from "../assets/trash.svg";
+import DiaryIcon from "../assets/diary.svg";
 
 export const icons = {
 	filledArrow: FilledArrowIcon,
@@ -24,4 +25,5 @@ export const icons = {
 	profile: ProfileIcon,
 	trash: TrashIcon,
 	setting: SettingIcon,
+	diary: DiaryIcon,
 };
