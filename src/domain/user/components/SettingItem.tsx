@@ -6,7 +6,7 @@ type SettingItemProps = {
 	children: React.ReactNode;
 	subtitle?: string;
 	iconColor?: string;
-	onClick?: () => void;
+	onPress?: () => void;
 };
 
 const SettingItem = ({
@@ -14,10 +14,10 @@ const SettingItem = ({
 	children,
 	subtitle,
 	iconColor,
-	onClick,
+	onPress,
 }: SettingItemProps) => {
 	return (
-		<Pressable style={styles.container} onPress={onClick}>
+		<Pressable style={styles.container} onPress={onPress}>
 			{icon && (
 				<View style={styles.iconContainer}>
 					<Icon name={icon} size={28} color={iconColor} />

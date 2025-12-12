@@ -19,7 +19,7 @@ const SettingScreen = () => {
 				<SettingItem
 					icon={"profile"}
 					subtitle="프로필 및 개인정보 관리"
-					onClick={handleClickAccount}
+					onPress={handleClickAccount}
 				>
 					<Text style={styles.titleText}>계정 정보 수정</Text>
 				</SettingItem>
@@ -28,7 +28,7 @@ const SettingScreen = () => {
 				<SettingItem
 					icon={"document"}
 					subtitle="개인정보 처리방침 및 이용약관"
-					onClick={handleClickPolicy}
+					onPress={handleClickPolicy}
 				>
 					<Text style={styles.titleText}>약관 및 정책</Text>
 				</SettingItem>
