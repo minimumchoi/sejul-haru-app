@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { hideSplash } from "react-native-splash-view";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import apiClient from "../../../common/libs/apiClient";
 import { showToast } from "../../../common/libs/toast";
@@ -34,6 +34,7 @@ const AuthCheckScreen = () => {
 
 				showToast(`${userData.name}님 오늘 하루는 어떠셨나요? 🍀`, "success");
 
+				hideSplash();
 				navigation.reset({
 					index: 0,
 					routes: [{ name: "Home" }],
@@ -43,6 +44,7 @@ const AuthCheckScreen = () => {
 				await clearToken();
 				apiClient.clearToken();
 
+				hideSplash();
 				navigation.reset({
 					index: 0,
 					routes: [{ name: "SignUp" }],
@@ -53,11 +55,7 @@ const AuthCheckScreen = () => {
 		checkAuth();
 	}, [navigation, getMyUserData, setUser]);
 
-	return (
-		<View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-			<ActivityIndicator size="large" />
-		</View>
-	);
+	return null;
 };
 
 export default AuthCheckScreen;
