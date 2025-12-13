@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Keyboard, NativeSyntheticEvent, Text, View } from "react-native";
+import { Keyboard, Text, View } from "react-native";
 import Button from "../../../common/components/Button";
 import Input from "../../../common/components/Input";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
@@ -41,10 +41,8 @@ const EditUserNameScreen = () => {
 			_updateMyUserName({
 				name,
 			});
-			console.log("성공");
 		} else {
 			setIsError(true);
-			console.log("실패");
 		}
 	};
 
