@@ -11,7 +11,7 @@ function MyTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
 
 				const isFocused = state.index === index;
 
-				const onPress = () => {
+				const handlePress = () => {
 					const event = navigation.emit({
 						type: "tabPress",
 						target: route.key,
@@ -25,19 +25,19 @@ function MyTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
 
 				return (
 					<PlatformPressable
-						onPress={onPress}
+						onPress={handlePress}
 						style={styles.tabButton}
 						key={route.name}
 					>
 						{!!options.tabBarIcon &&
 							options.tabBarIcon({
 								focused: isFocused,
-								color: isFocused ? "#8ACCDB" : "#000000",
+								color: isFocused ? "#8ACCDB" : "#8d8d8dff",
 								size: 24,
 							})}
 						<Text
 							style={{
-								color: isFocused ? "#8ACCDB" : "#000000",
+								color: isFocused ? "#8ACCDB" : "#8d8d8dff",
 								fontWeight: isFocused ? "700" : "normal",
 							}}
 						>
@@ -64,6 +64,7 @@ const styles = StyleSheet.create({
 		alignItems: "center",
 		justifyContent: "center",
 		paddingVertical: 15,
+		gap: 8,
 	},
 });
 

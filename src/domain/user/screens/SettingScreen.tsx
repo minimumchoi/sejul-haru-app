@@ -6,10 +6,10 @@ import SettingItemWrapper from "../components/SettingItemWrapper";
 const SettingScreen = () => {
 	const navigation = useAppNavigation();
 
-	const handleClickAccount = () => {
+	const handlePressAccount = () => {
 		// navigation.push("AccountSetting");
 	};
-	const handleClickPolicy = () => {
+	const handlePressPolicy = () => {
 		navigation.push("Policy");
 	};
 
@@ -19,7 +19,7 @@ const SettingScreen = () => {
 				<SettingItem
 					icon={"profile"}
 					subtitle="프로필 및 개인정보 관리"
-					onPress={handleClickAccount}
+					onPress={handlePressAccount}
 					iconColor="#8ACCDB"
 				>
 					<Text style={styles.titleText}>계정 정보 수정</Text>
@@ -29,7 +29,7 @@ const SettingScreen = () => {
 				<SettingItem
 					icon={"document"}
 					subtitle="개인정보 처리방침 및 이용약관"
-					onPress={handleClickPolicy}
+					onPress={handlePressPolicy}
 					iconColor="#8ACCDB"
 				>
 					<Text style={styles.titleText}>약관 및 정책</Text>
