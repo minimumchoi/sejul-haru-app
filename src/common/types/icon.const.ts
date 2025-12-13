@@ -4,6 +4,7 @@ import CreateIcon from "../assets/create.svg";
 import DeleteIcon from "../assets/delete.svg";
 import FilledArrowIcon from "../assets/filledArrow.svg";
 import MenuIcon from "../assets/menu.svg";
+import LogoIcon from "../assets/logo.svg";
 
 export const icons = {
 	filledArrow: FilledArrowIcon,
@@ -12,4 +13,5 @@ export const icons = {
 	create: CreateIcon,
 	delete: DeleteIcon,
 	menu: MenuIcon,
+	logo: LogoIcon,
 };
