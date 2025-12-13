@@ -12,4 +12,6 @@ const useGetMyUserData = (
 	});
 };
 
+useGetMyUserData.queryKey = ["myUserData"];
+
 export default useGetMyUserData;
