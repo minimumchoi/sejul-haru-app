@@ -1,6 +1,6 @@
 import { icons } from "../types/icon.const";
 
-type IconName = keyof typeof icons;
+export type IconName = keyof typeof icons;
 
 type IconProps = {
 	name: IconName;
@@ -8,10 +8,10 @@ type IconProps = {
 	color?: string;
 };
 
-const Icon = ({ name, size = 24, color }: IconProps) => {
+const Icon = ({ name, size = 24, color = "#3c3c3cff" }: IconProps) => {
 	const SvgIcon = icons[name];
 
-	return <SvgIcon width={size} height={size} fill={color} />;
+	return <SvgIcon width={size} height={size} color={color} stroke={color} />;
 };
 
 export default Icon;

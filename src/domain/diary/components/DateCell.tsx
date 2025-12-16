@@ -64,10 +64,10 @@ const styles = StyleSheet.create({
 	},
 	todayBorder: {
 		borderWidth: 2,
-		borderColor: "#00D09E",
+		borderColor: "#8ACCDB",
 	},
 	selectedBackground: {
-		backgroundColor: "#00D09E",
+		backgroundColor: "#8ACCDB",
 	},
 	dateText: {
 		fontSize: 16,
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
 		width: 5,
 		height: 5,
 		borderRadius: 3,
-		backgroundColor: "#00D09E",
+		backgroundColor: "#8ACCDB",
 	},
 });
 
