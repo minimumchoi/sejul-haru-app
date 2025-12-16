@@ -34,7 +34,7 @@ const EditUserNameScreen = () => {
 		},
 	});
 
-	const onSubmit = () => {
+	const handleSubmit = () => {
 		Keyboard.dismiss();
 		if (name && name.length < 8) {
 			setIsError(false);
@@ -62,7 +62,7 @@ const EditUserNameScreen = () => {
 						placeholder="8자 이하"
 						error={isError ? "1~8자 이내로 작성해주세요" : ""}
 					/>
-					<Button label="수정" onPress={onSubmit} disabled={isPending} />
+					<Button label="수정" onPress={handleSubmit} disabled={isPending} />
 				</View>
 			</View>
 		</View>
