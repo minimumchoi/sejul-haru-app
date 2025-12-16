@@ -21,7 +21,7 @@ export type UpdateNameVariables = {
 export const updateMyUserName = async (
 	params: UpdateNameVariables,
 ): Promise<GetUserResponse> => {
-	const response = await apiClient.patch("/users/me", { name: params.name });
+	const response = await apiClient.patch("/users/me", params);
 
 	return response.data;
 };
@@ -37,7 +37,7 @@ export type UpdatePasswordVariables = {
 export const updateMyUserPassword = async (
 	params: UpdatePasswordVariables,
 ): Promise<UpdatePasswordResponse> => {
-	const response = await apiClient.patch("/users/me/password", params.password);
+	const response = await apiClient.patch("/users/me/password", params);
 
 	return response.data;
 };
