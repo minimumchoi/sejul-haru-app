@@ -37,7 +37,7 @@ const AuthCheckScreen = () => {
 				hideSplash();
 				navigation.reset({
 					index: 0,
-					routes: [{ name: "Home" }],
+					routes: [{ name: "BottomNav" }],
 				});
 			} catch {
 				showToast("인증 정보가 만료되었습니다.", "error");

@@ -1,14 +1,12 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { Pressable } from "react-native";
-
 import AuthCheckScreen from "../domain/auth/screens/AuthCheckScreen";
 import SignInScreen from "../domain/auth/screens/SignInScreen";
 import SignUpScreen from "../domain/auth/screens/SignUpScreen";
 import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
 import DiaryDetailScreen from "../domain/diary/screens/DiaryDetailScreen";
-import HomeScreen from "../domain/diary/screens/HomeScreen";
 import TimelineScreen from "../domain/diary/screens/TimelineScreen";
-import Icon from "../common/components/Icon";
+import PolicyScreen from "../domain/user/screens/PolicyScreen";
+import MyTabs from "./MyTabs";
 
 export type RootStackParamList = {
 	AuthCheck: undefined;
@@ -26,6 +24,8 @@ export type RootStackParamList = {
 		content: string;
 		date: number;
 	};
+	Policy: undefined;
+	BottomNav: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -36,35 +36,22 @@ const RootStack = () => {
 			initialRouteName="AuthCheck"
 			screenOptions={{
 				contentStyle: { backgroundColor: "#ffffff" },
-				headerStyle: {},
 				headerShadowVisible: false,
 				title: "",
 				headerBackButtonDisplayMode: "minimal",
 			}}
 		>
 			<Stack.Screen
+				name="BottomNav"
+				component={MyTabs}
+				options={{ headerShown: false }}
+			/>
+			<Stack.Screen
 				name="AuthCheck"
 				component={AuthCheckScreen}
 				options={{ headerShown: false }}
 			/>
-			<Stack.Screen
-				name="Home"
-				component={HomeScreen}
-				options={({ navigation }) => ({
-					headerBackVisible: false,
-					headerRight: () => (
-						<Pressable
-							onPress={() => navigation.push("Timeline")}
-							style={{
-								width: 30,
-								height: 30,
-							}}
-						>
-							<Icon name="menu" size={30} />
-						</Pressable>
-					),
-				})}
-			/>
+			<Stack.Screen name="Policy" component={PolicyScreen} />
 			<Stack.Screen name="SignIn" component={SignInScreen} />
 			<Stack.Screen
 				name="SignUp"
