@@ -7,7 +7,7 @@ const SettingScreen = () => {
 	const navigation = useAppNavigation();
 
 	const handlePressAccount = () => {
-		// navigation.push("AccountSetting");
+		navigation.push("AccountSetting");
 	};
 	const handlePressPolicy = () => {
 		navigation.push("Policy");
