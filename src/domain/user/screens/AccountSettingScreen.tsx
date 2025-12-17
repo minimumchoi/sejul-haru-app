@@ -35,14 +35,14 @@ const AccountSettingScreen = () => {
 			},
 		});
 
-	const handleEditName = () => {
+	const handlePressEditName = () => {
 		navigation.push("EditUserName");
 	};
-	const handleEditPassword = () => {
+	const handlePressEditPassword = () => {
 		navigation.push("EditUserPassword");
 	};
 
-	const handleSignOut = () => {
+	const handlePressSignOut = () => {
 		Alert.alert(
 			"로그아웃",
 			"로그아웃 하시겠습니까?",
@@ -66,7 +66,7 @@ const AccountSettingScreen = () => {
 		);
 	};
 
-	const handleDeleteAccount = () => {
+	const handlePressDeleteAccount = () => {
 		if (isDeleteUserPending) return;
 
 		Alert.alert(
@@ -99,19 +99,19 @@ const AccountSettingScreen = () => {
 	return (
 		<View style={styles.container}>
 			<SettingItemWrapper>
-				<SettingItem subtitle={user.email} onPress={handleEditName}>
+				<SettingItem subtitle={user.email} onPress={handlePressEditName}>
 					<Text style={styles.nameText}>{user.name}</Text>
 					<Icon name="create" size={19} color="#605F5F" />
 				</SettingItem>
 			</SettingItemWrapper>
 			<SettingItemWrapper>
-				<SettingItem onPress={handleEditPassword}>
+				<SettingItem onPress={handlePressEditPassword}>
 					<Text style={styles.accountEditText}>비밀번호 변경</Text>
 				</SettingItem>
-				<SettingItem onPress={handleSignOut}>
+				<SettingItem onPress={handlePressSignOut}>
 					<Text style={styles.accountEditText}>로그아웃</Text>
 				</SettingItem>
-				<SettingItem onPress={handleDeleteAccount}>
+				<SettingItem onPress={handlePressDeleteAccount}>
 					<Text style={[styles.accountEditText, styles.textRed]}>
 						회원 탈퇴
 					</Text>

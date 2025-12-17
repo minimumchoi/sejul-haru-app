@@ -16,7 +16,7 @@ const EditUserNameScreen = () => {
 	const queryClient = useQueryClient();
 	const navigation = useAppNavigation();
 
-	const handleOnchange = (e) => {
+	const handleChangeName = (e) => {
 		setName(e.nativeEvent.text);
 	};
 
@@ -58,7 +58,7 @@ const EditUserNameScreen = () => {
 					<Input
 						label="변경하실 닉네임"
 						value={name}
-						onChange={handleOnchange}
+						onChange={handleChangeName}
 						placeholder="8자 이하"
 						error={isError ? "1~8자 이내로 작성해주세요" : ""}
 					/>
