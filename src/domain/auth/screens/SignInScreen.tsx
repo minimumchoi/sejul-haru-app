@@ -11,6 +11,7 @@ import {
 	View,
 } from "react-native";
 
+import { SafeAreaView } from "react-native-safe-area-context";
 import Button from "../../../common/components/Button";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
@@ -60,29 +61,31 @@ const SignInScreen = () => {
 	};
 
 	return (
-		<FormProvider {...methods}>
-			<KeyboardAvoidingView
-				behavior={Platform.OS === "ios" ? "padding" : "height"}
-				style={{ flex: 1 }}
-				keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
-			>
-				<Pressable onPress={Keyboard.dismiss}>
-					<ScrollView
-						contentContainerStyle={{ flexGrow: 1 }}
-						keyboardShouldPersistTaps="handled"
-					>
-						<View style={styles.container}>
-							<SignInForm />
-							<Button
-								label="로그인"
-								onPress={handlePressSignIn}
-								disabled={isPending}
-							/>
-						</View>
-					</ScrollView>
-				</Pressable>
-			</KeyboardAvoidingView>
-		</FormProvider>
+		<SafeAreaView style={{ flex: 1 }} edges={["bottom"]}>
+			<FormProvider {...methods}>
+				<KeyboardAvoidingView
+					behavior={Platform.OS === "ios" ? "padding" : "height"}
+					style={{ flex: 1 }}
+					keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
+				>
+					<Pressable onPress={Keyboard.dismiss}>
+						<ScrollView
+							contentContainerStyle={{ flexGrow: 1 }}
+							keyboardShouldPersistTaps="handled"
+						>
+							<View style={styles.container}>
+								<SignInForm />
+								<Button
+									label="로그인"
+									onPress={handlePressSignIn}
+									disabled={isPending}
+								/>
+							</View>
+						</ScrollView>
+					</Pressable>
+				</KeyboardAvoidingView>
+			</FormProvider>
+		</SafeAreaView>
 	);
 };
 

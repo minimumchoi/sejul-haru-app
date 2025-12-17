@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useLayoutEffect, useState } from "react";
 import { type FieldErrors, FormProvider, useForm } from "react-hook-form";
 import { Alert, Pressable, StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Icon from "../../../common/components/Icon";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
@@ -137,12 +138,14 @@ const DiaryDetailScreen = ({
 	]);
 
 	return (
-		<FormProvider {...methods}>
-			<DiaryForm
-				isEditMode={isEditMode}
-				onEnterEditMode={handleChangeEditMode}
-			/>
-		</FormProvider>
+		<SafeAreaView style={{ flex: 1 }} edges={["bottom"]}>
+			<FormProvider {...methods}>
+				<DiaryForm
+					isEditMode={isEditMode}
+					onEnterEditMode={handleChangeEditMode}
+				/>
+			</FormProvider>
+		</SafeAreaView>
 	);
 };
 

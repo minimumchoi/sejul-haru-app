@@ -7,6 +7,7 @@ import {
 	Text,
 	View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Icon from "../../../common/components/Icon";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
@@ -105,11 +106,13 @@ const TimelineScreen = () => {
 	}
 
 	return (
-		<ScrollView contentContainerStyle={styles.container}>
-			{currentMonthDiaries.map((item) => (
-				<DiaryPreview key={item.date} {...item} />
-			))}
-		</ScrollView>
+		<SafeAreaView style={{ flex: 1 }} edges={["bottom"]}>
+			<ScrollView contentContainerStyle={styles.container}>
+				{currentMonthDiaries.map((item) => (
+					<DiaryPreview key={item.date} {...item} />
+				))}
+			</ScrollView>
+		</SafeAreaView>
 	);
 };
 

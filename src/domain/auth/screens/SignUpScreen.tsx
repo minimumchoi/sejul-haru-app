@@ -11,6 +11,7 @@ import {
 	Text,
 	View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Button from "../../../common/components/Button";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { showToast } from "../../../common/libs/toast";
@@ -60,43 +61,45 @@ const SignUpScreen = () => {
 	};
 
 	return (
-		<FormProvider {...methods}>
-			<KeyboardAvoidingView
-				behavior={Platform.OS === "ios" ? "padding" : "height"}
-				style={{ flex: 1 }}
-				keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
-			>
-				<Pressable onPress={Keyboard.dismiss}>
-					<ScrollView
-						contentContainerStyle={{ flexGrow: 1 }}
-						keyboardShouldPersistTaps="handled"
-					>
-						<View style={styles.container}>
-							<SignUpForm />
-							<Button
-								label="회원가입"
-								onPress={handlePressSignUp}
-								disabled={isPending}
-							/>
-							<View style={styles.bottomMessage}>
-								<View>
-									<Text style={styles.font}>
-										이미 세줄하루 계정이 있으신가요?
-									</Text>
+		<SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
+			<FormProvider {...methods}>
+				<KeyboardAvoidingView
+					behavior={Platform.OS === "ios" ? "padding" : "height"}
+					style={{ flex: 1 }}
+					keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
+				>
+					<Pressable onPress={Keyboard.dismiss}>
+						<ScrollView
+							contentContainerStyle={{ flexGrow: 1 }}
+							keyboardShouldPersistTaps="handled"
+						>
+							<View style={styles.container}>
+								<SignUpForm />
+								<Button
+									label="회원가입"
+									onPress={handlePressSignUp}
+									disabled={isPending}
+								/>
+								<View style={styles.bottomMessage}>
+									<View>
+										<Text style={styles.font}>
+											이미 세줄하루 계정이 있으신가요?
+										</Text>
+									</View>
+									<Pressable
+										onPress={() => {
+											navigation.navigate("SignIn");
+										}}
+									>
+										<Text style={[styles.font, styles.fontLogin]}>로그인</Text>
+									</Pressable>
 								</View>
-								<Pressable
-									onPress={() => {
-										navigation.navigate("SignIn");
-									}}
-								>
-									<Text style={[styles.font, styles.fontLogin]}>로그인</Text>
-								</Pressable>
 							</View>
-						</View>
-					</ScrollView>
-				</Pressable>
-			</KeyboardAvoidingView>
-		</FormProvider>
+						</ScrollView>
+					</Pressable>
+				</KeyboardAvoidingView>
+			</FormProvider>
+		</SafeAreaView>
 	);
 };
 

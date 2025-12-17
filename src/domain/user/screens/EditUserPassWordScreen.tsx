@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { Keyboard, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { z } from "zod";
 import Button from "../../../common/components/Button";
 import Input from "../../../common/components/Input";
@@ -35,61 +36,63 @@ const EditUserPasswordScreen = () => {
 	};
 
 	return (
-		<View style={{ flex: 1, paddingHorizontal: 35 }}>
-			<View style={{ paddingTop: 20 }}>
-				<Text style={{ fontWeight: "600", fontSize: 23, paddingBottom: 20 }}>
-					변경하실 비밀번호를 입력해주세요
-				</Text>
+		<SafeAreaView style={{ flex: 1 }} edges={["bottom"]}>
+			<View style={{ flex: 1, paddingHorizontal: 35 }}>
+				<View style={{ paddingTop: 20 }}>
+					<Text style={{ fontWeight: "600", fontSize: 23, paddingBottom: 20 }}>
+						변경하실 비밀번호를 입력해주세요
+					</Text>
 
-				<View style={{ gap: 20 }}>
-					<Controller
-						control={control}
-						render={({
-							field: { onBlur, onChange, value },
-							fieldState: { error },
-						}) => (
-							<Input
-								placeholder="문자, 숫자, 특수문자 포함 8자 이상"
-								label="비밀번호"
-								value={value}
-								error={error?.message}
-								secureTextEntry={true}
-								onBlur={onBlur}
-								onChangeText={onChange}
-							/>
-						)}
-						name="password"
-					/>
+					<View style={{ gap: 20 }}>
+						<Controller
+							control={control}
+							render={({
+								field: { onBlur, onChange, value },
+								fieldState: { error },
+							}) => (
+								<Input
+									placeholder="문자, 숫자, 특수문자 포함 8자 이상"
+									label="비밀번호"
+									value={value}
+									error={error?.message}
+									secureTextEntry={true}
+									onBlur={onBlur}
+									onChangeText={onChange}
+								/>
+							)}
+							name="password"
+						/>
 
-					<Controller
-						control={control}
-						render={({
-							field: { onBlur, onChange, value },
-							fieldState: { error },
-						}) => (
-							<Input
-								placeholder="비밀번호 확인"
-								label="비밀번호 확인"
-								value={value}
-								error={error?.message}
-								secureTextEntry={true}
-								onBlur={onBlur}
-								onChangeText={onChange}
-							/>
-						)}
-						name="passwordConfirm"
-					/>
-					<Button
-						label="수정"
-						onPress={() => {
-							Keyboard.dismiss();
-							handleSubmit(onSubmit)();
-						}}
-						disabled={isPending}
-					/>
+						<Controller
+							control={control}
+							render={({
+								field: { onBlur, onChange, value },
+								fieldState: { error },
+							}) => (
+								<Input
+									placeholder="비밀번호 확인"
+									label="비밀번호 확인"
+									value={value}
+									error={error?.message}
+									secureTextEntry={true}
+									onBlur={onBlur}
+									onChangeText={onChange}
+								/>
+							)}
+							name="passwordConfirm"
+						/>
+						<Button
+							label="수정"
+							onPress={() => {
+								Keyboard.dismiss();
+								handleSubmit(onSubmit)();
+							}}
+							disabled={isPending}
+						/>
+					</View>
 				</View>
 			</View>
-		</View>
+		</SafeAreaView>
 	);
 };
 
