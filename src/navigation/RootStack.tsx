@@ -5,6 +5,9 @@ import SignUpScreen from "../domain/auth/screens/SignUpScreen";
 import CreateDiaryScreen from "../domain/diary/screens/CreateDiaryScreen";
 import DiaryDetailScreen from "../domain/diary/screens/DiaryDetailScreen";
 import TimelineScreen from "../domain/diary/screens/TimelineScreen";
+import AccountSettingScreen from "../domain/user/screens/AccountSettingScreen";
+import EditUserNameScreen from "../domain/user/screens/EditUserNameScreen";
+import EditUserPasswordScreen from "../domain/user/screens/EditUserPassWordScreen";
 import PolicyScreen from "../domain/user/screens/PolicyScreen";
 import MyTabs from "./MyTabs";
 
@@ -26,6 +29,9 @@ export type RootStackParamList = {
 	};
 	Policy: undefined;
 	BottomNav: undefined;
+	EditUserName: undefined;
+	AccountSetting: undefined;
+	EditUserPassword: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -52,6 +58,20 @@ const RootStack = () => {
 				options={{ headerShown: false }}
 			/>
 			<Stack.Screen name="Policy" component={PolicyScreen} />
+			<Stack.Screen name="EditUserName" component={EditUserNameScreen} />
+			<Stack.Screen
+				name="AccountSetting"
+				component={AccountSettingScreen}
+				options={{
+					headerStyle: {
+						backgroundColor: "#FAFAFA",
+					},
+				}}
+			/>
+			<Stack.Screen
+				name="EditUserPassword"
+				component={EditUserPasswordScreen}
+			/>
 			<Stack.Screen name="SignIn" component={SignInScreen} />
 			<Stack.Screen
 				name="SignUp"

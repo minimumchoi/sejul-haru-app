@@ -57,6 +57,7 @@ const styles = StyleSheet.create({
 	title: {
 		gap: 10,
 		flexDirection: "row",
+		alignItems: "center",
 	},
 	subtitle: { fontSize: 14, color: "#605F5F" },
 });
