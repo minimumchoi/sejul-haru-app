@@ -22,6 +22,7 @@ const AuthCheckScreen = () => {
 					index: 0,
 					routes: [{ name: "SignUp" }],
 				});
+				hideSplash();
 				return;
 			}
 
