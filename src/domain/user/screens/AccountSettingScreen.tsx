@@ -1,4 +1,5 @@
 import { ActivityIndicator, Alert, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Icon from "../../../common/components/Icon";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import apiClient from "../../../common/libs/apiClient";
@@ -97,27 +98,32 @@ const AccountSettingScreen = () => {
 	}
 
 	return (
-		<View style={styles.container}>
-			<SettingItemWrapper>
-				<SettingItem subtitle={user.email} onPress={handlePressEditName}>
-					<Text style={styles.nameText}>{user.name}</Text>
-					<Icon name="create" size={19} color="#605F5F" />
-				</SettingItem>
-			</SettingItemWrapper>
-			<SettingItemWrapper>
-				<SettingItem onPress={handlePressEditPassword}>
-					<Text style={styles.accountEditText}>비밀번호 변경</Text>
-				</SettingItem>
-				<SettingItem onPress={handlePressSignOut}>
-					<Text style={styles.accountEditText}>로그아웃</Text>
-				</SettingItem>
-				<SettingItem onPress={handlePressDeleteAccount}>
-					<Text style={[styles.accountEditText, styles.textRed]}>
-						회원 탈퇴
-					</Text>
-				</SettingItem>
-			</SettingItemWrapper>
-		</View>
+		<SafeAreaView
+			style={{ flex: 1, backgroundColor: "#FAFAFA" }}
+			edges={["bottom"]}
+		>
+			<View style={styles.container}>
+				<SettingItemWrapper>
+					<SettingItem subtitle={user.email} onPress={handlePressEditName}>
+						<Text style={styles.nameText}>{user.name}</Text>
+						<Icon name="create" size={19} color="#605F5F" />
+					</SettingItem>
+				</SettingItemWrapper>
+				<SettingItemWrapper>
+					<SettingItem onPress={handlePressEditPassword}>
+						<Text style={styles.accountEditText}>비밀번호 변경</Text>
+					</SettingItem>
+					<SettingItem onPress={handlePressSignOut}>
+						<Text style={styles.accountEditText}>로그아웃</Text>
+					</SettingItem>
+					<SettingItem onPress={handlePressDeleteAccount}>
+						<Text style={[styles.accountEditText, styles.textRed]}>
+							회원 탈퇴
+						</Text>
+					</SettingItem>
+				</SettingItemWrapper>
+			</View>
+		</SafeAreaView>
 	);
 };
 
