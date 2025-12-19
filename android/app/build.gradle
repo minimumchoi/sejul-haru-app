@@ -1,8 +1,15 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
-apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 
+project.ext.envConfigFiles = [
+    developmentDebug: "env/.env.development",
+    developmentRelease: "env/.env.development",
+    productionDebug: "env/.env.production",
+    productionRelease: "env/.env.production",
+]
+
+apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
@@ -85,6 +92,19 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        resValue "string", "build_config_package", "com.sejulharu"
+    }  
+    flavorDimensions "version"
+    productFlavors {
+        development {
+            dimension "version"
+            resValue "string", "app_name", "sejulharu Dev"
+        }
+
+        production {
+            dimension "version"
+            resValue "string", "app_name", "sejulharu"
+        }
     }
     signingConfigs {
         debug {
