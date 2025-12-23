@@ -20,7 +20,7 @@ const AuthCheckScreen = () => {
 			if (!token) {
 				navigation.reset({
 					index: 0,
-					routes: [{ name: "SignUp" }],
+					routes: [{ name: "SignIn" }],
 				});
 				hideSplash();
 				return;
@@ -48,7 +48,7 @@ const AuthCheckScreen = () => {
 				hideSplash();
 				navigation.reset({
 					index: 0,
-					routes: [{ name: "SignUp" }],
+					routes: [{ name: "SignIn" }],
 				});
 			}
 		};

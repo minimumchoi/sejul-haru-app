@@ -73,11 +73,7 @@ const RootStack = () => {
 				component={EditUserPasswordScreen}
 			/>
 			<Stack.Screen name="SignIn" component={SignInScreen} />
-			<Stack.Screen
-				name="SignUp"
-				component={SignUpScreen}
-				options={{ headerShown: false }}
-			/>
+			<Stack.Screen name="SignUp" component={SignUpScreen} />
 			<Stack.Screen
 				name="CreateDiary"
 				component={CreateDiaryScreen}

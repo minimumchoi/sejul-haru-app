@@ -80,20 +80,6 @@ const SignUpScreen = () => {
 									onPress={handlePressSignUp}
 									disabled={isPending}
 								/>
-								<View style={styles.bottomMessage}>
-									<View>
-										<Text style={styles.font}>
-											이미 세줄하루 계정이 있으신가요?
-										</Text>
-									</View>
-									<Pressable
-										onPress={() => {
-											navigation.navigate("SignIn");
-										}}
-									>
-										<Text style={[styles.font, styles.fontLogin]}>로그인</Text>
-									</Pressable>
-								</View>
 							</View>
 						</ScrollView>
 					</Pressable>
@@ -106,7 +92,7 @@ const SignUpScreen = () => {
 const styles = StyleSheet.create({
 	container: {
 		paddingHorizontal: 40,
-		paddingTop: 150,
+		paddingTop: 30,
 		flex: 1,
 	},
 	bottomMessage: {
