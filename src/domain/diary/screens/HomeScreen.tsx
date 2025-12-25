@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import notifee from "@notifee/react-native";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
 	type NativeScrollEvent,
 	type NativeSyntheticEvent,
@@ -36,6 +37,14 @@ const HomeScreen = () => {
 		currentMonth,
 		currentYear,
 	} = calendarStore();
+
+	useEffect(() => {
+		const requestNotificationPermission = async () => {
+			await notifee.requestPermission();
+		};
+
+		requestNotificationPermission();
+	});
 
 	const getPrev = useCallback(
 		(year: number, month: number) =>
