@@ -20,15 +20,17 @@ function App() {
 	const queryClient = new QueryClient();
 
 	useEffect(() => {
-		const initNotificationChannel = async () => {
+		const initNotification = async () => {
+			await notifee.requestPermission();
+
 			await notifee.createChannel({
-				id: "default",
-				name: "Default Notifications",
+				id: "sejulharu",
+				name: "세줄하루",
 				importance: 4,
 			});
 		};
 
-		initNotificationChannel();
+		initNotification();
 	}, []);
 
 	return (

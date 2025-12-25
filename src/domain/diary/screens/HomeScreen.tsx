@@ -38,14 +38,6 @@ const HomeScreen = () => {
 		currentYear,
 	} = calendarStore();
 
-	useEffect(() => {
-		const requestNotificationPermission = async () => {
-			await notifee.requestPermission();
-		};
-
-		requestNotificationPermission();
-	});
-
 	const getPrev = useCallback(
 		(year: number, month: number) =>
 			month === 1 ? { year: year - 1, month: 12 } : { year, month: month - 1 },
