@@ -12,9 +12,24 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import RootStack from "./navigation/RootStack";
 
+import notifee from "@notifee/react-native";
+import { useEffect } from "react";
+
 function App() {
 	const isDarkMode = useColorScheme() === "dark";
 	const queryClient = new QueryClient();
+
+	useEffect(() => {
+		const initNotificationChannel = async () => {
+			await notifee.createChannel({
+				id: "default",
+				name: "Default Notifications",
+				importance: 4,
+			});
+		};
+
+		initNotificationChannel();
+	}, []);
 
 	return (
 		<SafeAreaProvider>
