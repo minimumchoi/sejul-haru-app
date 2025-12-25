@@ -74,20 +74,6 @@ const SettingScreen = () => {
 			</SettingItemWrapper>
 
 			<SettingItemWrapper>
-				<SettingItem
-					icon={"document"}
-					subtitle="개인정보 처리방침 및 이용약관"
-					onPress={handlePressPolicy}
-					iconColor="#8ACCDB"
-				>
-					<Text style={styles.titleText}>약관 및 정책</Text>
-				</SettingItem>
-				<SettingItem icon={"info"} subtitle="버전 1.0.0" iconColor="#8ACCDB">
-					<Text style={styles.titleText}>앱 정보</Text>
-				</SettingItem>
-			</SettingItemWrapper>
-
-			<SettingItemWrapper>
 				<SettingItem subtitle="매일 오후 9시 마다 알림이 울립니다">
 					<Text style={styles.titleText}>일기 알림</Text>
 					<Pressable
@@ -107,6 +93,20 @@ const SettingScreen = () => {
 						<Text style={styles.titleText}>알림 시간</Text>
 					</SettingItem>
 				)}
+			</SettingItemWrapper>
+
+			<SettingItemWrapper>
+				<SettingItem
+					icon={"document"}
+					subtitle="개인정보 처리방침 및 이용약관"
+					onPress={handlePressPolicy}
+					iconColor="#8ACCDB"
+				>
+					<Text style={styles.titleText}>약관 및 정책</Text>
+				</SettingItem>
+				<SettingItem icon={"info"} subtitle="버전 1.0.0" iconColor="#8ACCDB">
+					<Text style={styles.titleText}>앱 정보</Text>
+				</SettingItem>
 			</SettingItemWrapper>
 		</View>
 	);
