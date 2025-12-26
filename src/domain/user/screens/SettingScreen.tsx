@@ -136,6 +136,10 @@ const SettingScreen = () => {
 						<Text style={styles.timeText}>{`${period} ${hour}:${minute}`}</Text>
 						<DatePicker
 							modal
+							title={null}
+							confirmText="확인"
+							cancelText="취소"
+							dividerColor="#8ACCDB"
 							open={open}
 							date={notificationTime}
 							mode="time"
