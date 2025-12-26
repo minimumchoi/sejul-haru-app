@@ -1,15 +1,31 @@
 import notifee, { AuthorizationStatus } from "@notifee/react-native";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import DatePicker from "react-native-date-picker";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { notification } from "../../../common/libs/notification";
+import {
+	clearTime,
+	getTime,
+	setTime,
+} from "../../../common/libs/notificationTime";
+import { formatTime } from "../../../common/utils/formatTime";
 import SettingItem from "../components/SettingItem";
 import SettingItemWrapper from "../components/SettingItemWrapper";
+
+const DEFAULT_NOTIFICATION_TIME = () => {
+	const date = new Date();
+	date.setHours(21, 0, 0, 0);
+	return date;
+};
 
 const SettingScreen = () => {
 	const [isNotificationEnabled, setIsNotificationEnabled] =
 		useState<boolean>(false);
-
+	const [open, setOpen] = useState<boolean>(false);
+	const [notificationTime, setNotificationTime] = useState<Date>(
+		DEFAULT_NOTIFICATION_TIME,
+	);
 	const navigation = useAppNavigation();
 
 	useEffect(() => {
@@ -28,6 +44,25 @@ const SettingScreen = () => {
 
 		initNotificationEnabled();
 	}, []);
+
+	useEffect(() => {
+		const getNotificationTime = async () => {
+			const time = await getTime();
+
+			if (time && isNotificationEnabled) {
+				setNotificationTime(time);
+			}
+		};
+
+		getNotificationTime();
+	}, [isNotificationEnabled]);
+
+	const { period, hour, minute } = useMemo(() => {
+		return formatTime(
+			notificationTime.getHours(),
+			notificationTime.getMinutes(),
+		);
+	}, [notificationTime]);
 
 	const handlePressAccount = () => {
 		navigation.push("AccountSetting");
@@ -52,11 +87,14 @@ const SettingScreen = () => {
 				return;
 			}
 
-			await notification.scheduleDailyDiaryNotification();
+			await notification.scheduleDailyDiaryNotification(notificationTime);
 			setIsNotificationEnabled(true);
 		} else {
-			await notification.cancelDailyDiaryNotification();
 			setIsNotificationEnabled(false);
+			setNotificationTime(DEFAULT_NOTIFICATION_TIME);
+
+			await notification.cancelDailyDiaryNotification();
+			await clearTime();
 		}
 	};
 
@@ -74,7 +112,7 @@ const SettingScreen = () => {
 			</SettingItemWrapper>
 
 			<SettingItemWrapper>
-				<SettingItem subtitle="매일 오후 9시 마다 알림이 울립니다">
+				<SettingItem subtitle="설정한 시간에 매일 알림이 울립니다">
 					<Text style={styles.titleText}>일기 알림</Text>
 					<Pressable
 						onPress={handleToggleNotification}
@@ -89,8 +127,33 @@ const SettingScreen = () => {
 					</Pressable>
 				</SettingItem>
 				{isNotificationEnabled && (
-					<SettingItem>
+					<SettingItem
+						onPress={() => {
+							setOpen(true);
+						}}
+					>
 						<Text style={styles.titleText}>알림 시간</Text>
+						<Text style={styles.timeText}>{`${period} ${hour}:${minute}`}</Text>
+						<DatePicker
+							modal
+							open={open}
+							date={notificationTime}
+							mode="time"
+							locale="ko-KR"
+							onConfirm={async (date) => {
+								setOpen(false);
+								setNotificationTime(date);
+								await setTime(date);
+
+								if (isNotificationEnabled) {
+									await notification.cancelDailyDiaryNotification();
+									await notification.scheduleDailyDiaryNotification(date);
+								}
+							}}
+							onCancel={() => {
+								setOpen(false);
+							}}
+						/>
 					</SettingItem>
 				)}
 			</SettingItemWrapper>
@@ -123,6 +186,11 @@ const styles = StyleSheet.create({
 	titleText: {
 		fontSize: 16,
 		fontWeight: "500",
+	},
+	timeText: {
+		fontSize: 16,
+		fontWeight: "500",
+		color: "#424242ff",
 	},
 	toggle: {
 		width: 36,
