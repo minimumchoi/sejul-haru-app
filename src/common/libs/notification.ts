@@ -8,12 +8,11 @@ export const notification = {
 		return settings.authorizationStatus;
 	},
 
-	async scheduleDailyDiaryNotification() {
-		const date = new Date();
-		date.setHours(21, 0, 0, 0);
+	async scheduleDailyDiaryNotification(date: Date) {
+		const triggerDate = new Date(date);
 
-		if (date.getTime() <= Date.now()) {
-			date.setDate(date.getDate() + 1);
+		if (triggerDate.getTime() <= Date.now()) {
+			triggerDate.setDate(triggerDate.getDate() + 1);
 		}
 
 		await notifee.createTriggerNotification(
@@ -22,12 +21,12 @@ export const notification = {
 				title: "오늘의 일기를 써볼까요?",
 				body: "하루를 세줄로 기록해보세요 ✍️",
 				android: {
-					channelId: "default",
+					channelId: "sejulharu",
 				},
 			},
 			{
 				type: TriggerType.TIMESTAMP,
-				timestamp: date.getTime(),
+				timestamp: triggerDate.getTime(),
 				repeatFrequency: RepeatFrequency.DAILY,
 			},
 		);
