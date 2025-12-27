@@ -5,9 +5,9 @@ import DatePicker from "react-native-date-picker";
 import { useAppNavigation } from "../../../common/hooks/useAppNavigation";
 import { notification } from "../../../common/libs/notification";
 import {
-	clearTime,
-	getTime,
-	setTime,
+	clearNotificationTime,
+	getNotificationTime,
+	setNotificationTime,
 } from "../../../common/libs/notificationTime";
 import { formatTime } from "../../../common/utils/formatTime";
 import SettingItem from "../components/SettingItem";
@@ -23,9 +23,8 @@ const SettingScreen = () => {
 	const [isNotificationEnabled, setIsNotificationEnabled] =
 		useState<boolean>(false);
 	const [open, setOpen] = useState<boolean>(false);
-	const [notificationTime, setNotificationTime] = useState<Date>(
-		DEFAULT_NOTIFICATION_TIME,
-	);
+	const [selectedNotificationTime, setSelectedNotificationTime] =
+		useState<Date>(DEFAULT_NOTIFICATION_TIME);
 	const navigation = useAppNavigation();
 
 	useEffect(() => {
@@ -46,23 +45,23 @@ const SettingScreen = () => {
 	}, []);
 
 	useEffect(() => {
-		const getNotificationTime = async () => {
-			const time = await getTime();
+		const restoreNotificationTime = async () => {
+			const time = await getNotificationTime();
 
 			if (time && isNotificationEnabled) {
-				setNotificationTime(time);
+				setSelectedNotificationTime(time);
 			}
 		};
 
-		getNotificationTime();
+		restoreNotificationTime();
 	}, [isNotificationEnabled]);
 
 	const { period, hour, minute } = useMemo(() => {
 		return formatTime(
-			notificationTime.getHours(),
-			notificationTime.getMinutes(),
+			selectedNotificationTime.getHours(),
+			selectedNotificationTime.getMinutes(),
 		);
-	}, [notificationTime]);
+	}, [selectedNotificationTime]);
 
 	const handlePressAccount = () => {
 		navigation.push("AccountSetting");
@@ -87,14 +86,16 @@ const SettingScreen = () => {
 				return;
 			}
 
-			await notification.scheduleDailyDiaryNotification(notificationTime);
+			await notification.scheduleDailyDiaryNotification(
+				selectedNotificationTime,
+			);
 			setIsNotificationEnabled(true);
 		} else {
 			setIsNotificationEnabled(false);
-			setNotificationTime(DEFAULT_NOTIFICATION_TIME);
+			setSelectedNotificationTime(DEFAULT_NOTIFICATION_TIME);
 
 			await notification.cancelDailyDiaryNotification();
-			await clearTime();
+			await clearNotificationTime();
 		}
 	};
 
@@ -141,13 +142,13 @@ const SettingScreen = () => {
 							cancelText="취소"
 							dividerColor="#8ACCDB"
 							open={open}
-							date={notificationTime}
+							date={selectedNotificationTime}
 							mode="time"
 							locale="ko-KR"
 							onConfirm={async (date) => {
 								setOpen(false);
-								setNotificationTime(date);
-								await setTime(date);
+								setSelectedNotificationTime(date);
+								await setNotificationTime(date);
 
 								if (isNotificationEnabled) {
 									await notification.cancelDailyDiaryNotification();
