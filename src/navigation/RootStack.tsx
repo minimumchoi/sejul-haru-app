@@ -1,4 +1,5 @@
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { createStackNavigator } from "@react-navigation/stack";
+import Icon from "../common/components/Icon";
 import AuthCheckScreen from "../domain/auth/screens/AuthCheckScreen";
 import SignInScreen from "../domain/auth/screens/SignInScreen";
 import SignUpScreen from "../domain/auth/screens/SignUpScreen";
@@ -16,9 +17,7 @@ export type RootStackParamList = {
 	Home: undefined;
 	SignIn: undefined;
 	SignUp: undefined;
-	CreateDiary: {
-		dateStr: string;
-	};
+	CreateDiary: { dateStr: string };
 	Timeline: undefined;
 	Diary: {
 		dateStr: string;
@@ -34,17 +33,25 @@ export type RootStackParamList = {
 	EditUserPassword: undefined;
 };
 
-const Stack = createNativeStackNavigator<RootStackParamList>();
+const Stack = createStackNavigator<RootStackParamList>();
 
 const RootStack = () => {
 	return (
 		<Stack.Navigator
 			initialRouteName="AuthCheck"
 			screenOptions={{
-				contentStyle: { backgroundColor: "#ffffff" },
 				headerShadowVisible: false,
-				title: "",
+				cardStyle: { backgroundColor: "#ffffff" },
+				gestureEnabled: true,
+				headerTitle: "",
 				headerBackButtonDisplayMode: "minimal",
+				headerLeftContainerStyle: {
+					paddingLeft: 16,
+				},
+				headerRightContainerStyle: {
+					paddingRight: 16,
+				},
+				headerBackImage: () => <Icon name="arrow"></Icon>,
 			}}
 		>
 			<Stack.Screen
@@ -63,9 +70,7 @@ const RootStack = () => {
 				name="AccountSetting"
 				component={AccountSettingScreen}
 				options={{
-					headerStyle: {
-						backgroundColor: "#FAFAFA",
-					},
+					headerStyle: { backgroundColor: "#FAFAFA" },
 				}}
 			/>
 			<Stack.Screen
@@ -79,7 +84,7 @@ const RootStack = () => {
 				component={CreateDiaryScreen}
 				options={({ route }) => ({
 					headerTitleAlign: "center",
-					title: route.params.dateStr,
+					headerTitle: route.params.dateStr,
 				})}
 			/>
 			<Stack.Screen
@@ -94,7 +99,7 @@ const RootStack = () => {
 				component={DiaryDetailScreen}
 				options={({ route }) => ({
 					headerTitleAlign: "center",
-					title: route.params.dateStr,
+					headerTitle: route.params.dateStr,
 				})}
 			/>
 		</Stack.Navigator>
