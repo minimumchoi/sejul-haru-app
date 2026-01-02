@@ -37,9 +37,7 @@ const styles = StyleSheet.create({
 		flexDirection: "row",
 		alignItems: "center",
 		gap: 20,
-		paddingHorizontal: 15,
-		borderBottomWidth: 0.2,
-		borderBottomColor: "#d1d1d1ff",
+		paddingHorizontal: 12,
 	},
 	iconContainer: {
 		width: 44,
@@ -53,11 +51,13 @@ const styles = StyleSheet.create({
 		gap: 5,
 		justifyContent: "center",
 		paddingVertical: 27,
+		flex: 1,
 	},
 	title: {
 		gap: 10,
 		flexDirection: "row",
 		alignItems: "center",
+		justifyContent: "space-between",
 	},
 	subtitle: { fontSize: 14, color: "#605F5F" },
 });

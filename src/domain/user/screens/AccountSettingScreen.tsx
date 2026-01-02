@@ -105,8 +105,10 @@ const AccountSettingScreen = () => {
 			<View style={styles.container}>
 				<SettingItemWrapper>
 					<SettingItem subtitle={user.email} onPress={handlePressEditName}>
-						<Text style={styles.nameText}>{user.name}</Text>
-						<Icon name="create" size={19} color="#605F5F" />
+						<View style={styles.nameContainer}>
+							<Text style={styles.nameText}>{user.name}</Text>
+							<Icon name="create" size={19} color="#605F5F" />
+						</View>
 					</SettingItem>
 				</SettingItemWrapper>
 				<SettingItemWrapper>
@@ -142,6 +144,7 @@ const styles = StyleSheet.create({
 		flex: 1,
 		gap: 35,
 	},
+	nameContainer: { flexDirection: "row", alignItems: "center", gap: 5 },
 	nameText: {
 		fontSize: 19,
 		fontWeight: "500",

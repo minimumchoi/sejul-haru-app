@@ -12,9 +12,26 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import RootStack from "./navigation/RootStack";
 
+import notifee from "@notifee/react-native";
+import { useEffect } from "react";
+
 function App() {
 	const isDarkMode = useColorScheme() === "dark";
 	const queryClient = new QueryClient();
+
+	useEffect(() => {
+		const initNotification = async () => {
+			await notifee.requestPermission();
+
+			await notifee.createChannel({
+				id: "sejulharu",
+				name: "세줄하루",
+				importance: 4,
+			});
+		};
+
+		initNotification();
+	}, []);
 
 	return (
 		<SafeAreaProvider>
