@@ -15,6 +15,8 @@ import RootStack from "./navigation/RootStack";
 import notifee from "@notifee/react-native";
 import { useEffect } from "react";
 
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+
 function App() {
 	const isDarkMode = useColorScheme() === "dark";
 	const queryClient = new QueryClient();
@@ -34,15 +36,17 @@ function App() {
 	}, []);
 
 	return (
-		<SafeAreaProvider>
-			<StatusBar barStyle={isDarkMode ? "light-content" : "dark-content"} />
-			<QueryClientProvider client={queryClient}>
-				<NavigationContainer>
-					<RootStack />
-				</NavigationContainer>
-				<Toast />
-			</QueryClientProvider>
-		</SafeAreaProvider>
+		<GestureHandlerRootView style={{ flex: 1 }}>
+			<SafeAreaProvider>
+				<StatusBar barStyle={isDarkMode ? "light-content" : "dark-content"} />
+				<QueryClientProvider client={queryClient}>
+					<NavigationContainer>
+						<RootStack />
+					</NavigationContainer>
+					<Toast />
+				</QueryClientProvider>
+			</SafeAreaProvider>
+		</GestureHandlerRootView>
 	);
 }
 
