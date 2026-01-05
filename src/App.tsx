@@ -37,15 +37,15 @@ function App() {
 
 	return (
 		<GestureHandlerRootView style={{ flex: 1 }}>
-			<SafeAreaProvider>
-				<StatusBar barStyle={isDarkMode ? "light-content" : "dark-content"} />
-				<QueryClientProvider client={queryClient}>
+			<QueryClientProvider client={queryClient}>
+				<SafeAreaProvider>
+					<StatusBar barStyle={isDarkMode ? "light-content" : "dark-content"} />
 					<NavigationContainer>
 						<RootStack />
 					</NavigationContainer>
-					<Toast />
-				</QueryClientProvider>
-			</SafeAreaProvider>
+				</SafeAreaProvider>
+				<Toast />
+			</QueryClientProvider>
 		</GestureHandlerRootView>
 	);
 }
