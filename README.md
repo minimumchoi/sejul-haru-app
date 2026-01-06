@@ -1,97 +1,85 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+## ☘️ 세줄하루 (Sejul Haru) - 세줄로 하루를 기록하는 일기 서비스
 
-# Getting Started
+#### 서비스소개
+일기쓰기의 분량과 형식의 부담 때문에 일기 쓰기를 포기하는 문제를 해결하기 위해 만든 3줄 제한 일기 앱입니다.
+완벽한 글이 아니어도 짧은 기록을 목표 삼아, 누구나 꾸준한 기록하는 습관을 만들 수 있도록 돕습니다.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+<br/>
 
-## Step 1: Start Metro
+<hr/>
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 🔍 프로젝트 개요
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+<b> 프로젝트명: 세줄하루</b>
+<b> 플랫폼: iOS / Android</b>
+<b> 기간: 2025/11/11 ~ 2025/12/31</b>
 
-```sh
-# Using npm
-npm start
+<br/>
 
-# OR using Yarn
-yarn start
-```
+### 📋 주요기능
+#### 📓 일기
 
-## Step 2: Build and run your app
+- 하루 일기 작성 (100자 이내)
+- 날짜별 일기 조회
+- 월별 일기 조회
+- 일기 수정 / 삭제
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+####  ⏰ 알림
 
-### Android
+- 알림 허용시 매일 오후 9시 일기 작성 유도
+- 사용자 설정 알림: 원하는 시간으로 변경 가능
 
-```sh
-# Using npm
-npm run android
 
-# OR using Yarn
-yarn android
-```
+<br/>
 
-### iOS
+### 🛠️ 사용스택
+|카테고리|기술 및 도구|
+| - | - |
+<b>언어</b>|![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)|
+| <b>프레임워크 및 라이브러리</b>|![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)  ![zod](https://img.shields.io/badge/zod-408AFF.svg?style=for-the-badge&logo=zod&logoColor=white)  ![React Navigation](https://img.shields.io/badge/react_navigation-673AB8.svg?style=for-the-badge&logo=reactnavigation&logoColor=white)|
+ <b>상태관리</b>|![tanstack](https://img.shields.io/badge/tanstack-FF4154.svg?style=for-the-badge&logo=tanstack&logoColor=white) ![zustand](https://img.shields.io/badge/zustand-FF5500.svg?style=for-the-badge&logo=zustand&logoColor=white)| 
+<b>네트워크</b>|![Axios](https://img.shields.io/badge/Axios-5A29E4.svg?style=for-the-badge&logo=Axios&logoColor=white) | 
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+<br/>
 
-```sh
-bundle install
-```
+### 📱 기능 소개
 
-Then, and every time you update your native dependencies, run:
+#### 📍하루 일기 작성 (100자 이내)
+- 입력 글자가 100자를 초과할 경우 제한 안내 메세지 노출
 
-```sh
-bundle exec pod install
-```
+<img width="200px" src="./readme/createDiary.gif">  
+<img width="200px" src="./readme/maxLength.png">  
+<br/><br/>
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+#### 📍날짜별 일기 조회
+- 날짜 선택 시 달력 하단 Preview 영역에서 해당 일기 확인
+- 월 이동은 캐러셀 스와이프를 통해 가능하며, 모달을 통해 월·연도를 직접 선택 가능
 
-```sh
-# Using npm
-npm run ios
+<img width="200px" src="./readme/calendar.gif"> 
+<img width="200px" src="./readme/changeMonth.gif"> 
+<br/>
+<br/>
 
-# OR using Yarn
-yarn ios
-```
+#### 📍월별 일기 조회
+<img width="200px" src="./readme/timeLine.gif"> 
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+<br/>
+<br/>
 
-## Step 3: Modify your app
+#### 📍일기 수정 / 삭제
+- 일기 화면을 탭하면 바로 수정 모드로 전환
 
-Now that you have successfully run the app, let's make changes!
+<img width="200px" src="./readme/editDeleteDiary.gif"> 
+<br/><br/>
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+#### 📍알림 설정
+<img width="200px" src="./readme/notification.gif"> 
+<br/><br/>
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+#### 📍개인 정보 수정 / 로그아웃 / 탈퇴
+<img width="200px" src="./readme/editProfile.gif"> 
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+<br/>
 
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
