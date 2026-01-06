@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import { z } from "zod";
+import { showToast } from "../../../common/libs/toast";
 
 interface DiaryFormProps {
 	isEditMode: boolean;
@@ -65,7 +66,13 @@ const DiaryForm = ({ isEditMode = true, onEnterEditMode }: DiaryFormProps) => {
 							multiline={true}
 							placeholder={"오늘 하루를 세줄로 남겨보세요."}
 							allowFontScaling={false}
-							onChangeText={onChange}
+							onChangeText={(text) => {
+								if (text.length >= 100) {
+									showToast("일기는 최대 100자까지 작성할 수 있어요.", "info");
+								}
+
+								onChange(text);
+							}}
 							value={value}
 							maxLength={100}
 							editable={isEditMode}
@@ -99,6 +106,7 @@ const styles = StyleSheet.create({
 		fontSize: 16,
 		height: 500,
 		textAlignVertical: "top",
+		lineHeight: 30,
 	},
 });
 
