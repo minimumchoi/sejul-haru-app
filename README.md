@@ -17,6 +17,11 @@
 <br/>
 
 ### 📋 주요기능
+#### 👤계정 관리
+- 회원 가입 및 로그인 / 로그아웃
+- 회원 탈퇴
+- 닉네임 및 비밀번호 변경
+
 #### 📓 일기
 
 - 하루 일기 작성 (100자 이내)
@@ -28,6 +33,10 @@
 
 - 알림 허용시 매일 오후 9시 일기 작성 유도
 - 사용자 설정 알림: 원하는 시간으로 변경 가능
+
+
+#### ⏳ 스플래시
+- 유저 인증 데이터 로딩 중 스플래시 스크린 노출
 
 
 <br/>
@@ -43,7 +52,60 @@
 
 <br/>
 
+### ⚙️ 환경 변수 관리
+개발·운영 환경에 따라 서로 다른 API Base URL 값을 안전하게 관리하기 위해, 환경별로 .env 파일을 분리하여 구성했습니다.
+```
+.env.development
+.env.production
+```
+
+
+<br/>
+
+### 🔗 폴더 구조
+```
+📦src
+ ┣ 📂common // 전역에서 사용되는 공통 모듈
+ ┃ ┣ 📂assets // Icon 리소스
+ ┃ ┣ 📂components // 공통 UI 컴포넌트
+ ┃ ┣ 📂hooks // 공통 커스텀 훅
+ ┃ ┣ 📂libs // 라이브러리 관련 로직
+ ┃ ┣ 📂types // 전역 타입 정의
+ ┃ ┗ 📂utils // 공통 유틸 함수
+ ┣ 📂domain // 도메인 단위 기능 구성
+ ┃ ┣ 📂auth // 인증 관련 도메인
+ ┃ ┃ ┣ 📂components 
+ ┃ ┃ ┣ 📂forms // 로그인, 회원가입 폼
+ ┃ ┃ ┣ 📂queries // react query hook
+ ┃ ┃ ┣ 📂screens 
+ ┃ ┃ ┗ 📂utils
+ ┃ ┣ 📂diary // 다이어리 관련 도메인
+ ┃ ┃ ┣ 📂components
+ ┃ ┃ ┣ 📂forms
+ ┃ ┃ ┣ 📂hooks
+ ┃ ┃ ┣ 📂queries
+ ┃ ┃ ┣ 📂screens
+ ┃ ┃ ┣ 📂stores // 현재 년,월 상태관리
+ ┃ ┃ ┗ 📂utils
+ ┃ ┗ 📂user // 유저/설정 관련 도메인
+ ┃ ┃ ┣ 📂components
+ ┃ ┃ ┣ 📂queries
+ ┃ ┃ ┣ 📂screens
+ ┃ ┃ ┗ 📂stores
+ ┣ 📂navigation // 네비게이션 설정
+ ┗ 📜App.tsx
+```
+
+
+<br/>
+
 ### 📱 기능 소개
+
+#### 📍스플래시 스크린
+
+<img width="200px" src="./readme/splashScreen.gif"> 
+
+<br/><br/>
 
 #### 📍하루 일기 작성 (100자 이내)
 - 입력 글자가 100자를 초과할 경우 제한 안내 메세지 노출
