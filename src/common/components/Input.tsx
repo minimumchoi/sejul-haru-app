@@ -57,6 +57,7 @@ const styles = StyleSheet.create({
 		fontSize: 16,
 		color: "#2F3036",
 		borderRadius: 12,
+		lineHeight: 16,
 	},
 	inputFocused: {
 		borderColor: "#00D09E",
