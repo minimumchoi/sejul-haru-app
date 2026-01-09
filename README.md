@@ -1,97 +1,147 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+## ☘️ 세줄하루 (Sejul Haru) - 세줄로 하루를 기록하는 일기 서비스
 
-# Getting Started
+#### 서비스소개
+일기쓰기의 분량과 형식의 부담 때문에 일기 쓰기를 포기하는 문제를 해결하기 위해 만든 3줄 제한 일기 앱입니다.
+완벽한 글이 아니어도 짧은 기록을 목표 삼아, 누구나 꾸준한 기록하는 습관을 만들 수 있도록 돕습니다.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+<br/>
 
-## Step 1: Start Metro
+<hr/>
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 🔍 프로젝트 개요
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+<b> 프로젝트명: 세줄하루</b>
+<b> 플랫폼: iOS / Android</b>
+<b> 기간: 2025/11/11 ~ 2025/12/31</b>
 
-```sh
-# Using npm
-npm start
+<br/>
 
-# OR using Yarn
-yarn start
+### 📋 주요기능
+#### 👤계정 관리
+- 회원 가입 및 로그인 / 로그아웃
+- 회원 탈퇴
+- 닉네임 및 비밀번호 변경
+
+#### 📓 일기
+
+- 하루 일기 작성 (100자 이내)
+- 날짜별 일기 조회
+- 월별 일기 조회
+- 일기 수정 / 삭제
+
+####  ⏰ 알림
+
+- 알림 허용시 매일 오후 9시 일기 작성 유도
+- 사용자 설정 알림: 원하는 시간으로 변경 가능
+
+
+#### ⏳ 스플래시
+- 유저 인증 데이터 로딩 중 스플래시 스크린 노출
+
+
+<br/>
+
+### 🛠️ 사용스택
+|카테고리|기술 및 도구|
+| - | - |
+<b>언어</b>|![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)|
+| <b>프레임워크 및 라이브러리</b>|![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)  ![zod](https://img.shields.io/badge/zod-408AFF.svg?style=for-the-badge&logo=zod&logoColor=white)  ![React Navigation](https://img.shields.io/badge/react_navigation-673AB8.svg?style=for-the-badge&logo=reactnavigation&logoColor=white)|
+ <b>상태관리</b>|![tanstack](https://img.shields.io/badge/tanstack-FF4154.svg?style=for-the-badge&logo=tanstack&logoColor=white) ![zustand](https://img.shields.io/badge/zustand-FF5500.svg?style=for-the-badge&logo=zustand&logoColor=white)| 
+<b>네트워크</b>|![Axios](https://img.shields.io/badge/Axios-5A29E4.svg?style=for-the-badge&logo=Axios&logoColor=white) | 
+
+
+<br/>
+
+### ⚙️ 환경 변수 관리
+개발·운영 환경에 따라 서로 다른 API Base URL 값을 안전하게 관리하기 위해, 환경별로 .env 파일을 분리하여 구성했습니다.
+```
+.env.development
+.env.production
 ```
 
-## Step 2: Build and run your app
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+<br/>
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+### 🔗 폴더 구조
+```
+📦src
+ ┣ 📂common // 전역에서 사용되는 공통 모듈
+ ┃ ┣ 📂assets // Icon 리소스
+ ┃ ┣ 📂components // 공통 UI 컴포넌트
+ ┃ ┣ 📂hooks // 공통 커스텀 훅
+ ┃ ┣ 📂libs // 라이브러리 관련 로직
+ ┃ ┣ 📂types // 전역 타입 정의
+ ┃ ┗ 📂utils // 공통 유틸 함수
+ ┣ 📂domain // 도메인 단위 기능 구성
+ ┃ ┣ 📂auth // 인증 관련 도메인
+ ┃ ┃ ┣ 📂components 
+ ┃ ┃ ┣ 📂forms // 로그인, 회원가입 폼
+ ┃ ┃ ┣ 📂queries // react query hook
+ ┃ ┃ ┣ 📂screens 
+ ┃ ┃ ┗ 📂utils
+ ┃ ┣ 📂diary // 다이어리 관련 도메인
+ ┃ ┃ ┣ 📂components
+ ┃ ┃ ┣ 📂forms
+ ┃ ┃ ┣ 📂hooks
+ ┃ ┃ ┣ 📂queries
+ ┃ ┃ ┣ 📂screens
+ ┃ ┃ ┣ 📂stores // 현재 년,월 상태관리
+ ┃ ┃ ┗ 📂utils
+ ┃ ┗ 📂user // 유저/설정 관련 도메인
+ ┃ ┃ ┣ 📂components
+ ┃ ┃ ┣ 📂queries
+ ┃ ┃ ┣ 📂screens
+ ┃ ┃ ┗ 📂stores
+ ┣ 📂navigation // 네비게이션 설정
+ ┗ 📜App.tsx
 ```
 
-### iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+<br/>
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### 📱 기능 소개
 
-```sh
-bundle install
-```
+#### 📍스플래시 스크린
 
-Then, and every time you update your native dependencies, run:
+<img width="200px" src="./readme/splashScreen.gif"> 
 
-```sh
-bundle exec pod install
-```
+<br/><br/>
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+#### 📍하루 일기 작성 (100자 이내)
+- 입력 글자가 100자를 초과할 경우 제한 안내 메세지 노출
 
-```sh
-# Using npm
-npm run ios
+<img width="200px" src="./readme/createDiary.gif">  
+<img width="200px" src="./readme/maxLength.png">  
+<br/><br/>
 
-# OR using Yarn
-yarn ios
-```
+#### 📍날짜별 일기 조회
+- 날짜 선택 시 달력 하단 Preview 영역에서 해당 일기 확인
+- 월 이동은 캐러셀 스와이프를 통해 가능하며, 모달을 통해 월·연도를 직접 선택 가능
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+<img width="200px" src="./readme/calendar.gif"> 
+<img width="200px" src="./readme/changeMonth.gif"> 
+<br/>
+<br/>
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+#### 📍월별 일기 조회
+<img width="200px" src="./readme/timeLine.gif"> 
 
-## Step 3: Modify your app
 
-Now that you have successfully run the app, let's make changes!
+<br/>
+<br/>
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+#### 📍일기 수정 / 삭제
+- 일기 화면을 탭하면 바로 수정 모드로 전환
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+<img width="200px" src="./readme/editDeleteDiary.gif"> 
+<br/><br/>
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+#### 📍알림 설정
+<img width="200px" src="./readme/notification.gif"> 
+<br/><br/>
 
-## Congratulations! :tada:
+#### 📍개인 정보 수정 / 로그아웃 / 탈퇴
+<img width="200px" src="./readme/editProfile.gif"> 
 
-You've successfully run and modified your React Native App. :partying_face:
+<br/>
 
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
